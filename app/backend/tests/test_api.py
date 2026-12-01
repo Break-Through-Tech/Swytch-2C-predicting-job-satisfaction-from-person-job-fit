@@ -47,6 +47,14 @@ def test_schema_options_match_the_trained_encoder(client):
         assert {o["value"] for o in options} == set(trained[column]), column
 
 
+def test_schema_importance_questions_have_short_labels(client):
+    fields = {f["name"]: f for f in client.get("/schema").json()["fields"]}
+    assert fields["importance.salary"]["label"] == "How important is: Salary?"
+    assert fields["importance.salary"]["short_label"] == "Salary"
+    assert all(f["short_label"] for name, f in fields.items() if name.startswith("importance."))
+    assert fields["occupation_code"]["short_label"] is None
+
+
 def test_occupations(client):
     occupations = client.get("/occupations").json()
     assert len(occupations) == 129
