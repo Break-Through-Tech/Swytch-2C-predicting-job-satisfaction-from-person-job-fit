@@ -28,9 +28,17 @@ const WORK_VALUE_MEANING: Record<string, string> = {
   'Working Conditions': 'pay, job security and good conditions',
 };
 
-// level_vs_typical_job is in standard deviations; within half of one either way reads as "about typical"
-const NOTICEABLE_DIFFERENCE = 0.5;
 const FEW_RESPONDENTS = 30;
+
+// Value bars: level_vs_typical_job (standard deviations from the typical job) shown as 1-5 filled segments.
+// Each segment is one standard deviation wide and the middle one is typical (-0.5 to +0.5).
+const SEGMENTS = 5;
+const TYPICAL_SEGMENTS = 3;
+
+function segmentsFor(levelVsTypicalJob: number): number {
+  const filled = TYPICAL_SEGMENTS + Math.floor(levelVsTypicalJob + 0.5);
+  return Math.min(SEGMENTS, Math.max(1, filled));
+}
 
 const money = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -40,9 +48,9 @@ const money = new Intl.NumberFormat('en-US', {
 
 type Level = 'above' | 'about' | 'below';
 
-function levelOf(levelVsTypicalJob: number): Level {
-  if (levelVsTypicalJob >= NOTICEABLE_DIFFERENCE) return 'above';
-  if (levelVsTypicalJob <= -NOTICEABLE_DIFFERENCE) return 'below';
+function levelOf(segments: number): Level {
+  if (segments > TYPICAL_SEGMENTS) return 'above';
+  if (segments < TYPICAL_SEGMENTS) return 'below';
   return 'about';
 }
 
@@ -83,12 +91,24 @@ function OccupationCard({ occupation, topWorkValues, showBand = false }: CardPro
       <p className="match-meta">{typicalPay(occupation)}</p>
 
       {offers.length > 0 && (
-        <ul className="match-values" aria-label="Compared with the typical job">
+        <ul className="value-bars" aria-label="Compared with the typical job">
           {offers.map((value) => {
-            const level = levelOf(value.level_vs_typical_job);
+            const filled = segmentsFor(value.level_vs_typical_job);
+            const level = levelOf(filled);
             return (
-              <li key={value.work_value} className={`level-chip level-${level}`}>
-                {value.work_value}: {LEVEL_TEXT[level]}
+              <li key={value.work_value} className="value-bar-row">
+                <span className="value-bar-name">{value.work_value}</span>
+
+                <span
+                  className={`value-bar value-bar-${level}`}
+                  role="img"
+                  aria-label={`${LEVEL_TEXT[level]}, ${filled} of ${SEGMENTS}`}
+                  title={LEVEL_TEXT[level]}
+                >
+                  {Array.from({ length: SEGMENTS }, (_, index) => (
+                    <span key={index} className={index < filled ? 'filled' : ''} />
+                  ))}
+                </span>
               </li>
             );
           })}
@@ -215,8 +235,9 @@ export default function Results() {
         <h2>What you rated most important</h2>
 
         <p className="results-card-intro">
-          Each match shows how it compares with the typical job on the O*NET
-          Work Value tied to these.
+          Each match has a bar for the O*NET Work Value tied to these, comparing
+          the occupation with the typical job: 3 of 5 segments is typical, more
+          is above, fewer is below.
         </p>
 
         <ul className="top-values">

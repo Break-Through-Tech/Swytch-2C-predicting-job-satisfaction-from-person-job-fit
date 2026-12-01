@@ -211,35 +211,53 @@
   font-size: 13px;
 }
 
-.match-values {
+/* VALUE BARS: 5 segments, 3 = typical job */
+
+.value-bars {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.level-chip {
-  padding: 4px 9px;
-  border-radius: 6px;
+.value-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.value-bar-name {
+  color: #50627b;
   font-size: 12px;
   font-weight: 600;
 }
 
-.level-above {
-  background: #e6f4ec;
-  color: #26734d;
+.value-bar {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
 }
 
-.level-about {
-  background: #eef1f5;
-  color: #50627b;
+.value-bar span {
+  width: 18px;
+  height: 7px;
+  border-radius: 2px;
+  background: #dce6f0;
 }
 
-.level-below {
-  background: #fff4e5;
-  color: #8a5a14;
+.value-bar-above span.filled {
+  background: #2f8a5c;
+}
+
+.value-bar-about span.filled {
+  background: #6f8fb0;
+}
+
+.value-bar-below span.filled {
+  background: #c98a2b;
 }
 
 .match-note {
