@@ -29,17 +29,6 @@
   letter-spacing: 2px;
 }
 
-.provisional-badge {
-  padding: 7px 12px;
-  border: 1px solid #f0d6a5;
-  border-radius: 20px;
-  background: #fff8ec;
-  color: #94651d;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 .assessment-header h1 {
   margin: 0 0 12px;
   font-size: clamp(30px, 3.5vw, 44px);
@@ -51,21 +40,6 @@
   color: #61738a;
   font-size: 16px;
   line-height: 1.6;
-}
-
-.assessment-notice {
-  margin-bottom: 24px;
-  padding: 18px 20px;
-  border: 1px solid #f5d8a7;
-  border-radius: 12px;
-  background: #fff8ec;
-  color: #50627b;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.assessment-notice strong {
-  color: #102b4e;
 }
 
 .assessment-card {
@@ -180,56 +154,37 @@
   line-height: 1.6;
 }
 
-.assessment-field label {
+.assessment-field label,
+.assessment-field .field-label {
   display: block;
   margin-bottom: 12px;
   font-size: 13px;
   font-weight: 700;
 }
 
-.assessment-field label span {
+.assessment-field label span,
+.assessment-field .field-label span {
   color: #71849e;
   font-weight: 400;
 }
 
-.assessment-field label .required-label {
+.assessment-field label .required-label,
+.assessment-field .field-label .required-label {
   color: #0878bd;
   font-weight: 700;
 }
 
 /* ========================================
-   STEP 1: BACKGROUND
+   STEP 1: EDUCATION
    ======================================== */
 
-.assessment-fields {
+.choice-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.assessment-field select {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 56px;
-  padding: 0 16px;
-  border: 1px solid #dce6f0;
-  border-radius: 10px;
-  background: white;
-  color: #50627b;
-  font: inherit;
-}
-
-.experience-field {
-  margin-top: 28px;
-}
-
-.experience-options {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
-.experience-options button {
+.choice-options button {
   min-height: 52px;
   padding: 10px;
   border: 1px solid #dce6f0;
@@ -237,15 +192,15 @@
   background: white;
   color: #50627b;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
 }
 
-.experience-options button:hover {
+.choice-options button:hover {
   border-color: #0878bd;
 }
 
-.experience-options button.selected {
+.choice-options button.selected {
   border-color: #0878bd;
   background: #e7f3fc;
   color: #0878bd;
@@ -769,44 +724,8 @@
   line-height: 1.6;
 }
 
-/* ========================================
-   SUBMISSION CONFIRMATION
-   ======================================== */
-
-.submission-confirmation {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 24px;
-  padding: 20px;
-  border: 1px solid #c8e2f4;
-  border-radius: 12px;
-  background: #f0f7fc;
-}
-
-.confirmation-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #0878bd;
-  color: white;
-  font-weight: 700;
-}
-
-.submission-confirmation h3 {
-  margin: 0 0 6px;
-  color: #102b4e;
-  font-size: 16px;
-}
-
-.submission-confirmation p {
-  margin: 0;
-  color: #61738a;
-  font-size: 13px;
-  line-height: 1.6;
+.load-error-message {
+  margin: 0 0 8px;
 }
 
 /* ========================================
@@ -864,13 +783,13 @@
   background: #0668a5;
 }
 
-.assessment-next:disabled {
+.assessment-next:disabled,
+.assessment-back:disabled {
   opacity: 0.65;
   cursor: default;
 }
 
-.assessment-page button:focus-visible,
-.assessment-page select:focus-visible {
+.assessment-page button:focus-visible {
   outline: 2px solid #0878bd;
   outline-offset: 3px;
 }
@@ -884,11 +803,7 @@
     padding: 28px 24px;
   }
 
-  .assessment-fields {
-    grid-template-columns: 1fr;
-  }
-
-  .experience-options {
+  .choice-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

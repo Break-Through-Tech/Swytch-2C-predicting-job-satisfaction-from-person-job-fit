@@ -155,18 +155,40 @@ export default function About() {
             </a>
           </div>
 
-          <div className="about-dataset about-dataset-pending">
+          <div className="about-dataset">
             <span className="about-dataset-label">
-              ADDITIONAL DATA
+              INDIVIDUAL DATA
             </span>
 
-            <h3>Additional dataset</h3>
+            <h3>NSCG 2023</h3>
+
+            <h4>National Survey of College Graduates</h4>
 
             <p>
-              Pending confirmation from the research team.
+              A national survey of about 80,000 employed college
+              graduates covering their jobs, what they value in a
+              job, and how satisfied they are with it.
             </p>
+
+            <a
+              className="about-link"
+              href="https://ncses.nsf.gov/surveys/national-survey-college-graduates"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Explore the NSCG ↗
+            </a>
           </div>
         </div>
+
+        <p>
+          Our model links each survey respondent to their
+          occupation's O*NET Work Values and Job Zone, then
+          learns how the match between what people value and
+          what their job offers relates to being very satisfied.
+          It uses Work Values only, not skills, interests or work
+          activities.
+        </p>
       </div>
 
       <div className="about-card">
@@ -191,6 +213,14 @@ export default function About() {
             is not a substitute for professional judgment.
           </p>
         </div>
+
+        <p>
+          Match bands compare occupations with each other for
+          your answers. The model's scores run higher than the
+          real share of very satisfied workers, so they are
+          relative rankings, not the chance that you would be
+          satisfied.
+        </p>
       </div>
 
       <footer className="about-footer">

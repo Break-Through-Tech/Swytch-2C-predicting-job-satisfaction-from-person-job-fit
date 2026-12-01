@@ -1,182 +1,151 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  ApiError,
+  getOccupations,
+  getSchema,
+  loadResult,
+  recommend,
+  saveResult,
+} from '../api';
+import type {
+  OccupationSummary,
+  Option,
+  Ratings,
+  RecommendRequest,
+  SchemaField,
+} from '../api';
 import './Assessment.css';
 
-const steps = [
-  'Background',
-  'Work Values',
-  'Occupation & Fit',
-  'Review',
-];
+const steps = ['Education', 'Work Values', 'Current Job', 'Review'];
 
-const educationOptions = [
-  { value: 'high-school', label: 'High school' },
-  { value: 'associate', label: 'Associate degree' },
-  { value: 'bachelor', label: "Bachelor's degree" },
-  { value: 'master', label: "Master's degree" },
-  { value: 'doctorate', label: 'Doctoral degree' },
-];
+const RATING_PREFIX = 'importance.'; // /schema names the nine importance ratings "importance.<name>"
 
-const careerStageOptions = [
-  {
-    value: 'exploring',
-    label: 'Exploring / entering workforce',
-  },
-  { value: 'early', label: 'Early career' },
-  { value: 'mid', label: 'Mid-career' },
-  {
-    value: 'experienced',
-    label: 'Experienced professional',
-  },
-];
+interface FormData {
+  degreeOptions: Option[];
+  ratingFields: SchemaField[];
+  occupations: OccupationSummary[];
+}
 
-const workValueOptions = [
-  {
-    key: 'autonomy',
-    label: 'Autonomy',
-    description: 'Freedom to make decisions about your work.',
-  },
-  {
-    key: 'stability',
-    label: 'Stability',
-    description: 'Having reliable and secure employment.',
-  },
-  {
-    key: 'advancement',
-    label: 'Advancement',
-    description: 'Opportunities to grow in your career.',
-  },
-  {
-    key: 'recognition',
-    label: 'Recognition',
-    description: 'Feeling appreciated for your contributions.',
-  },
-  {
-    key: 'workLifeBalance',
-    label: 'Work-life balance',
-    description: 'Having time for life outside of work.',
-  },
-];
+const ratingKey = (field: SchemaField) => field.name.slice(RATING_PREFIX.length);
+const ratingName = (field: SchemaField) => field.short_label ?? field.label;
 
-// PROVISIONAL OCCUPATION DATA
-// Replace this array with confirmed supported occupations
-// from the backend during model integration.
+// low to high, so the buttons read 1 (not important) to 4 (very important)
+const ascending = (options: Option[] | null) =>
+  [...(options ?? [])].sort((a, b) => Number(a.value) - Number(b.value));
 
-const occupationOptions = [
-  'Accountant',
-  'Business Analyst',
-  'Cybersecurity Intern',
-  'Data Analyst',
-  'Data Scientist',
-  'Financial Analyst',
-  'Graphic Designer',
-  'Human Resources Specialist',
-  'Information Security Analyst',
-  'IT Support Specialist',
-  'Marketing Specialist',
-  'Mechanical Engineer',
-  'Network Administrator',
-  'Project Manager',
-  'Registered Nurse',
-  'Software Developer',
-  'Systems Analyst',
-  'Teacher',
-  'UX Designer',
-];
+/** The step to send someone back to when the backend rejects one of their answers. */
+function stepForField(field: string): number {
+  if (field.startsWith(RATING_PREFIX)) return 1;
+  if (field === 'current_occupation_code') return 2;
+  return 0;
+}
 
 export default function Assessment() {
+  const navigate = useNavigate();
+
+  // start from the last submitted answers, so "Edit answers" on the Results page keeps them
+  const [previous] = useState(() => loadResult()?.request ?? null);
+
+  const [form, setForm] = useState<FormData | null>(null);
+  const [loadError, setLoadError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
   const [currentStep, setCurrentStep] = useState(0);
-
-  const [education, setEducation] = useState('');
-  const [careerStage, setCareerStage] = useState('');
-  const [experience, setExperience] = useState('');
-
-  const [workValues, setWorkValues] = useState<
-    Record<string, number>
-  >({});
-
-  const [occupation, setOccupation] = useState('');
+  const [degree, setDegree] = useState(previous?.highest_degree ?? '');
+  const [ratings, setRatings] = useState<Ratings>(previous?.importance ?? {});
+  const [currentCode, setCurrentCode] = useState<string | null>(
+    previous?.current_occupation_code ?? null
+  );
   const [occupationSearch, setOccupationSearch] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
   const [validationMessage, setValidationMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  // OCCUPATION SEARCH
+  // the questions and occupations come from the backend, so the form always matches the model
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([getSchema(), getOccupations()])
+      .then(([fields, occupations]) => {
+        if (cancelled) return;
+        setForm({
+          degreeOptions:
+            fields.find((field) => field.name === 'highest_degree')?.options ?? [],
+          ratingFields: fields.filter((field) => field.name.startsWith(RATING_PREFIX)),
+          occupations,
+        });
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setLoadError(error instanceof Error ? error.message : 'Something went wrong.');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
 
-  const searchTerm = occupationSearch.trim().toLowerCase();
+  const retryLoad = () => {
+    setLoadError('');
+    setReloadKey((key) => key + 1);
+  };
 
-  const filteredOccupations = occupationOptions.filter(
-    (option) =>
-      option.toLowerCase().includes(searchTerm)
-  );
+  // DERIVED STATE
 
-  const hasOccupationMatch =
-    occupation !== '' &&
-    occupationOptions.includes(occupation);
-
-  // WORK VALUES VALIDATION
-
-  const allWorkValuesCompleted = workValueOptions.every(
-    (value) =>
-      workValues[value.key] >= 1 &&
-      workValues[value.key] <= 5
-  );
-
-  const completedWorkValues = workValueOptions.filter(
-    (value) => workValues[value.key] !== undefined
+  const ratingFields = form?.ratingFields ?? [];
+  const ratingOptions = ascending(ratingFields[0]?.options ?? null);
+  const ratedCount = ratingFields.filter(
+    (field) => ratings[ratingKey(field)] !== undefined
   ).length;
+  const allRated = ratingFields.length > 0 && ratedCount === ratingFields.length;
 
-  // REVIEW LABELS
-
-  const educationLabel =
-    educationOptions.find(
-      (option) => option.value === education
-    )?.label || '';
-
-  const careerStageLabel =
-    careerStageOptions.find(
-      (option) => option.value === careerStage
-    )?.label || '';
-
-  const hasBackgroundInformation = Boolean(
-    educationLabel || careerStageLabel || experience
+  const currentOccupation =
+    form?.occupations.find((occupation) => occupation.code === currentCode) ?? null;
+  const searchValue = currentOccupation?.label ?? occupationSearch;
+  const searchTerm = searchValue.trim().toLowerCase();
+  const filteredOccupations = (form?.occupations ?? []).filter((occupation) =>
+    occupation.label.toLowerCase().includes(searchTerm)
   );
+
+  const degreeLabel =
+    form?.degreeOptions.find((option) => option.value === degree)?.label ?? degree;
+
+  // VALIDATION
+
+  /** The first unanswered required step and its message, or null when everything is ready. */
+  function firstProblem(upToStep: number): [number, string] | null {
+    if (upToStep >= 0 && !degree) {
+      return [0, 'Please choose your highest degree.'];
+    }
+    if (upToStep >= 1 && !allRated) {
+      return [1, 'Please rate every item before continuing.'];
+    }
+    if (upToStep >= 2 && searchTerm && !currentOccupation) {
+      return [2, 'Pick an occupation from the list, or clear the search to skip this step.'];
+    }
+    return null;
+  }
 
   // NAVIGATION
 
+  const clearMessages = () => setValidationMessage('');
+
   const nextStep = () => {
-    setValidationMessage('');
-
-    if (currentStep === 1 && !allWorkValuesCompleted) {
-      setValidationMessage(
-        'Please rate each work value before continuing.'
-      );
+    clearMessages();
+    const problem = firstProblem(currentStep);
+    if (problem) {
+      setValidationMessage(problem[1]);
       return;
     }
-
-    if (currentStep === 2 && !hasOccupationMatch) {
-      setValidationMessage(
-        'Please select a matching occupation before continuing.'
-      );
-      return;
-    }
-
-    if (currentStep < steps.length - 1) {
-      setCurrentStep(currentStep + 1);
-    }
+    setCurrentStep((step) => Math.min(step + 1, steps.length - 1));
   };
 
   const previousStep = () => {
-    setValidationMessage('');
-    setSubmitted(false);
-
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-    }
+    clearMessages();
+    setCurrentStep((step) => Math.max(step - 1, 0));
   };
 
   const editStep = (step: number) => {
-    setValidationMessage('');
-    setSubmitted(false);
+    clearMessages();
     setCurrentStep(step);
   };
 
@@ -184,48 +153,67 @@ export default function Assessment() {
 
   const handleOccupationSearch = (value: string) => {
     setOccupationSearch(value);
-    setOccupation('');
-    setValidationMessage('');
-    setSubmitted(false);
+    setCurrentCode(null);
+    clearMessages();
   };
 
-  const selectOccupation = (value: string) => {
-    setOccupation(value);
-    setOccupationSearch(value);
-    setValidationMessage('');
-    setSubmitted(false);
+  const selectOccupation = (occupation: OccupationSummary) => {
+    setCurrentCode(occupation.code);
+    setOccupationSearch(occupation.label);
+    clearMessages();
   };
 
   const clearOccupation = () => {
-    setOccupation('');
+    setCurrentCode(null);
     setOccupationSearch('');
-    setValidationMessage('');
-    setSubmitted(false);
+    clearMessages();
   };
 
-  // TEMPORARY SUBMISSION
-  // Replace with the prediction API integration when ready.
+  // SUBMISSION
 
-  const submitAssessment = () => {
-    setValidationMessage('');
-
-    if (!allWorkValuesCompleted) {
-      setCurrentStep(1);
-      setValidationMessage(
-        'Please complete all work value ratings.'
-      );
+  const submitAssessment = async () => {
+    if (!form) return;
+    clearMessages();
+    const problem = firstProblem(steps.length);
+    if (problem) {
+      setCurrentStep(problem[0]);
+      setValidationMessage(problem[1]);
       return;
     }
 
-    if (!hasOccupationMatch) {
-      setCurrentStep(2);
-      setValidationMessage(
-        'Please select a matching occupation.'
-      );
-      return;
-    }
+    const body: RecommendRequest = {
+      importance: Object.fromEntries(
+        form.ratingFields.map((field) => [ratingKey(field), ratings[ratingKey(field)]])
+      ),
+      highest_degree: degree,
+      current_occupation_code: currentOccupation?.code ?? null,
+    };
 
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const response = await recommend(body);
+      const result = {
+        request: body,
+        response,
+        ratingNames: Object.fromEntries(
+          form.ratingFields.map((field) => [ratingKey(field), ratingName(field)])
+        ),
+      };
+      saveResult(result);
+      navigate('/results', { state: result });
+    } catch (error) {
+      const [field, message] =
+        error instanceof ApiError ? Object.entries(error.fields)[0] ?? [] : [];
+      if (field && message) {
+        setCurrentStep(stepForField(field));
+        setValidationMessage(message);
+      } else {
+        setValidationMessage(
+          error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+        );
+      }
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -235,27 +223,17 @@ export default function Assessment() {
 
       <div className="assessment-header">
         <div className="assessment-header-top">
-          <span className="assessment-eyebrow">
-            PERSON–JOB FIT ASSESSMENT
-          </span>
-
-          <span className="provisional-badge">
-            Provisional fields
-          </span>
+          <span className="assessment-eyebrow">OCCUPATION MATCHES</span>
         </div>
 
-        <h1>Tell Us About You and Your Work Values</h1>
+        <h1>Find Jobs That Fit What You Value</h1>
 
         <p>
-          A provisional assessment flow for reviewing how future
-          model inputs could be collected.
+          Answer a few questions about your education and what matters to you
+          at work. We'll group occupations by how likely people who value
+          what you do are to be very satisfied in them, based on a national
+          survey of college graduates.
         </p>
-      </div>
-
-      <div className="assessment-notice" role="note">
-        <strong>Questions and answer choices are not final.</strong>
-        {' '}These fields are placeholders for experience review and
-        are not yet mapped to the trained model or confirmed dataset inputs.
       </div>
 
       <div className="assessment-card">
@@ -269,9 +247,7 @@ export default function Assessment() {
                 index === currentStep ? 'current' : ''
               } ${index < currentStep ? 'completed' : ''}`}
               key={step}
-              aria-current={
-                index === currentStep ? 'step' : undefined
-              }
+              aria-current={index === currentStep ? 'step' : undefined}
             >
               <div className="progress-number">
                 {index < currentStep ? '✓' : index + 1}
@@ -284,114 +260,75 @@ export default function Assessment() {
 
         <div className="assessment-body">
 
+          {/* LOADING AND LOAD ERROR */}
+
+          {loadError && (
+            <div className="assessment-validation" role="alert">
+              <p className="load-error-message">{loadError}</p>
+              <button type="button" className="edit-response" onClick={retryLoad}>
+                Try again
+              </button>
+            </div>
+          )}
+
+          {!form && !loadError && (
+            <p className="occupation-hint" role="status">
+              Loading the assessment…
+            </p>
+          )}
+
           {/* ========================================
-              STEP 1: BACKGROUND
+              STEP 1: EDUCATION
               ======================================== */}
 
-          {currentStep === 0 && (
+          {form && currentStep === 0 && (
             <>
               <div className="assessment-section-heading">
                 <span className="section-number">01</span>
 
                 <div>
-                  <h2>First, a little about your background</h2>
+                  <h2>What's your highest degree?</h2>
 
                   <p>
-                    This context helps the research team understand
-                    broad participant patterns.
+                    We use it to separate occupations that are within reach
+                    from ones that typically need more education. You'll
+                    still see both.
                   </p>
                 </div>
               </div>
 
-              <div className="assessment-fields">
-                <div className="assessment-field">
-                  <label htmlFor="education">
-                    Highest level of education
-                    <span> (optional)</span>
-                  </label>
-
-                  <select
-                    id="education"
-                    value={education}
-                    onChange={(event) =>
-                      setEducation(event.target.value)
-                    }
-                  >
-                    <option value="">
-                      Select your education level
-                    </option>
-
-                    {educationOptions.map((option) => (
-                      <option
-                        key={option.value}
-                        value={option.value}
-                      >
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="assessment-field">
-                  <label htmlFor="career-stage">
-                    Current career stage
-                    <span> (optional)</span>
-                  </label>
-
-                  <select
-                    id="career-stage"
-                    value={careerStage}
-                    onChange={(event) =>
-                      setCareerStage(event.target.value)
-                    }
-                  >
-                    <option value="">
-                      Select your career stage
-                    </option>
-
-                    {careerStageOptions.map((option) => (
-                      <option
-                        key={option.value}
-                        value={option.value}
-                      >
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="assessment-field experience-field">
-                <label>
-                  Years of work experience
-                  <span> (optional)</span>
-                </label>
+              <div className="assessment-field">
+                <span className="field-label" id="degree-label">
+                  Highest degree completed
+                  <span className="required-label"> *</span>
+                </span>
 
                 <div
-                  className="experience-options"
-                  role="group"
-                  aria-label="Years of work experience"
+                  className="choice-options"
+                  role="radiogroup"
+                  aria-labelledby="degree-label"
                 >
-                  {[
-                    'Less than 1',
-                    '1–3 years',
-                    '4–7 years',
-                    '8–15 years',
-                    '16+ years',
-                  ].map((option) => (
+                  {form.degreeOptions.map((option) => (
                     <button
-                      key={option}
+                      key={option.value}
                       type="button"
-                      aria-pressed={experience === option}
-                      className={
-                        experience === option ? 'selected' : ''
-                      }
-                      onClick={() => setExperience(option)}
+                      role="radio"
+                      aria-checked={degree === option.value}
+                      className={degree === option.value ? 'selected' : ''}
+                      onClick={() => {
+                        setDegree(String(option.value));
+                        clearMessages();
+                      }}
                     >
-                      {option}
+                      {option.label}
                     </button>
                   ))}
                 </div>
+
+                <p className="occupation-hint">
+                  The survey behind this app covers people with a bachelor's
+                  degree or higher, so those are the options available.
+                </p>
               </div>
             </>
           )}
@@ -400,87 +337,85 @@ export default function Assessment() {
               STEP 2: WORK VALUES
               ======================================== */}
 
-          {currentStep === 1 && (
+          {form && currentStep === 1 && (
             <>
               <div className="assessment-section-heading">
                 <span className="section-number">02</span>
 
                 <div>
-                  <h2>What matters most to you at work?</h2>
+                  <h2>What matters to you in a job?</h2>
 
                   <p>
-                    Rate how important each work value is to you.
-                    These categories are provisional.
+                    When thinking about a job, how important is each of the
+                    following to you? These are the questions the National
+                    Survey of College Graduates asks.
                   </p>
                 </div>
               </div>
 
-              <div className="work-values-guide">
-                <span>1 = Lower importance</span>
-                <span>5 = Higher importance</span>
-              </div>
+              {ratingOptions.length > 0 && (
+                <div className="work-values-guide">
+                  <span>
+                    {ratingOptions[0].value} = {ratingOptions[0].label}
+                  </span>
+                  <span>
+                    {ratingOptions[ratingOptions.length - 1].value} ={' '}
+                    {ratingOptions[ratingOptions.length - 1].label}
+                  </span>
+                </div>
+              )}
 
               <div className="work-values-list">
-                {workValueOptions.map((value) => (
-                  <div
-                    className="work-value-row"
-                    key={value.key}
-                  >
-                    <div className="work-value-info">
-                      <h3>{value.label}</h3>
-                      <p>{value.description}</p>
-                    </div>
+                {ratingFields.map((field) => {
+                  const key = ratingKey(field);
+                  const name = ratingName(field);
+                  return (
+                    <div className="work-value-row" key={key}>
+                      <div className="work-value-info">
+                        <h3>{name}</h3>
+                      </div>
 
-                    <div
-                      className="work-value-rating"
-                      role="group"
-                      aria-label={`${value.label} importance`}
-                    >
-                      {[1, 2, 3, 4, 5].map((rating) => (
-                        <button
-                          key={rating}
-                          type="button"
-                          className={
-                            workValues[value.key] === rating
-                              ? 'selected'
-                              : ''
-                          }
-                          aria-pressed={
-                            workValues[value.key] === rating
-                          }
-                          aria-label={`${value.label}: ${rating} out of 5`}
-                          onClick={() => {
-                            setWorkValues((previous) => ({
-                              ...previous,
-                              [value.key]: rating,
-                            }));
-
-                            setValidationMessage('');
-                            setSubmitted(false);
-                          }}
-                        >
-                          {rating}
-                        </button>
-                      ))}
+                      <div
+                        className="work-value-rating"
+                        role="radiogroup"
+                        aria-label={`How important is ${name}?`}
+                      >
+                        {ascending(field.options).map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            role="radio"
+                            aria-checked={ratings[key] === option.value}
+                            className={ratings[key] === option.value ? 'selected' : ''}
+                            aria-label={`${name}: ${option.label}`}
+                            title={option.label}
+                            onClick={() => {
+                              setRatings((previousRatings) => ({
+                                ...previousRatings,
+                                [key]: Number(option.value),
+                              }));
+                              clearMessages();
+                            }}
+                          >
+                            {option.value}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="work-values-completion">
                 <span>
-                  {completedWorkValues} of {workValueOptions.length}
-                  {' '}values rated
+                  {ratedCount} of {ratingFields.length} rated
                 </span>
 
                 <div className="completion-track">
                   <div
                     className="completion-fill"
                     style={{
-                      width: `${
-                        (completedWorkValues /
-                          workValueOptions.length) * 100
-                      }%`,
+                      width: `${(ratedCount / Math.max(ratingFields.length, 1)) * 100}%`,
                     }}
                   />
                 </div>
@@ -489,29 +424,29 @@ export default function Assessment() {
           )}
 
           {/* ========================================
-              STEP 3: OCCUPATION & FIT
+              STEP 3: CURRENT JOB (OPTIONAL)
               ======================================== */}
 
-          {currentStep === 2 && (
+          {form && currentStep === 2 && (
             <>
               <div className="assessment-section-heading">
                 <span className="section-number">03</span>
 
                 <div>
-                  <h2>Tell us about your occupation</h2>
+                  <h2>What's your current job?</h2>
 
                   <p>
-                    Identify your current or intended occupation
-                    to provide context for your person–job fit
-                    assessment.
+                    Optional. We'll show how your current occupation compares
+                    with your matches. Skip this step if you'd rather not say
+                    or aren't working right now.
                   </p>
                 </div>
               </div>
 
               <div className="assessment-field">
                 <label htmlFor="occupation-search">
-                  Current or intended occupation
-                  <span className="required-label"> *</span>
+                  Current occupation
+                  <span> (optional)</span>
                 </label>
 
                 <div className="occupation-search-wrapper">
@@ -533,16 +468,13 @@ export default function Assessment() {
                     id="occupation-search"
                     type="text"
                     className="occupation-search"
-                    placeholder="Enter your job title..."
-                    value={occupationSearch}
+                    placeholder="Search occupations, e.g. engineer, teacher, analyst"
+                    value={searchValue}
                     autoComplete="off"
-                    aria-required="true"
-                    onChange={(event) =>
-                      handleOccupationSearch(event.target.value)
-                    }
+                    onChange={(event) => handleOccupationSearch(event.target.value)}
                   />
 
-                  {occupationSearch && (
+                  {searchValue && (
                     <button
                       type="button"
                       className="clear-search"
@@ -558,101 +490,81 @@ export default function Assessment() {
 
                 {!searchTerm && (
                   <p className="occupation-hint">
-                    Start typing your job title to find a matching
-                    occupation.
+                    Start typing to find your occupation, or continue to skip.
                   </p>
                 )}
 
                 {/* MATCHING OCCUPATIONS */}
 
-                {searchTerm &&
-                  !hasOccupationMatch &&
-                  filteredOccupations.length > 0 && (
-                    <div className="occupation-suggestions">
-                      <div className="suggestions-heading">
-                        Matching occupations
-                      </div>
+                {searchTerm && !currentOccupation && filteredOccupations.length > 0 && (
+                  <div className="occupation-suggestions">
+                    <div className="suggestions-heading">Matching occupations</div>
 
-                      <div className="occupation-list">
-                        {filteredOccupations.map((option) => (
-                          <button
-                            key={option}
-                            type="button"
-                            className="occupation-option"
-                            onClick={() =>
-                              selectOccupation(option)
-                            }
-                          >
-                            <span>{option}</span>
+                    <div className="occupation-list">
+                      {filteredOccupations.map((occupation) => (
+                        <button
+                          key={occupation.code}
+                          type="button"
+                          className="occupation-option"
+                          onClick={() => selectOccupation(occupation)}
+                        >
+                          <span>{occupation.label}</span>
 
-                            <span
-                              className="suggestion-arrow"
-                              aria-hidden="true"
-                            >
-                              ↗
-                            </span>
-                          </button>
-                        ))}
-                      </div>
+                          <span className="suggestion-arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </button>
+                      ))}
                     </div>
-                  )}
+                  </div>
+                )}
 
-                {/* OCCUPATION MATCH CONFIRMATION */}
+                {/* OCCUPATION SELECTED */}
 
-                {hasOccupationMatch && (
-                  <div
-                    className="occupation-match"
-                    role="status"
-                  >
+                {currentOccupation && (
+                  <div className="occupation-match" role="status">
                     <span className="match-icon">✓</span>
 
                     <div>
                       <strong>Occupation selected</strong>
 
+                      <p>{currentOccupation.label}</p>
+
+                      {!currentOccupation.has_work_values && (
+                        <p>
+                          O*NET doesn't publish Work Values for this occupation,
+                          so we can't score it. Your other matches aren't
+                          affected.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* NO MATCH */}
+
+                {searchTerm && !currentOccupation && filteredOccupations.length === 0 && (
+                  <div className="occupation-unavailable" role="status">
+                    <span className="information-icon">i</span>
+
+                    <div>
+                      <h3>No matching occupation</h3>
+
                       <p>
-                        {occupation} has been selected for your assessment.
+                        Try a broader word, like "engineer", "teacher" or
+                        "analyst", or clear the search to skip this step.
                       </p>
                     </div>
                   </div>
                 )}
 
-                {/* UNSUPPORTED OCCUPATION STATE */}
-
-                {searchTerm &&
-                  !hasOccupationMatch &&
-                  filteredOccupations.length === 0 && (
-                    <div
-                      className="occupation-unavailable"
-                      role="status"
-                    >
-                      <span className="information-icon">i</span>
-
-                      <div>
-                        <h3>Occupation not found</h3>
-
-                        <p>
-                          We couldn't find a match for the occupation
-                          you entered. Please try an alternative or
-                          related job title.
-                        </p>
-
-                        <p>
-                          If no suitable match is available, an
-                          assessment cannot be generated for this
-                          occupation at this time.
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
                 <div className="occupation-data-note">
-                  <strong>About occupation coverage</strong>
+                  <strong>About these occupations</strong>
 
                   <p>
-                    Occupation availability will depend on the
-                    confirmed dataset and model coverage. The
-                    current list is illustrative and will be
-                    replaced during backend integration.
+                    They follow the categories of the National Survey of
+                    College Graduates, so they're broader than job titles.
+                    Pick the closest one.
                   </p>
                 </div>
               </div>
@@ -663,187 +575,111 @@ export default function Assessment() {
               STEP 4: REVIEW
               ======================================== */}
 
-          {currentStep === 3 && (
+          {form && currentStep === 3 && (
             <>
               <div className="assessment-section-heading">
                 <span className="section-number">04</span>
 
                 <div>
-                  <h2>Review your assessment</h2>
+                  <h2>Review your answers</h2>
 
-                  <p>
-                    Confirm your responses before submitting
-                    your assessment.
-                  </p>
+                  <p>Check your answers, then see your matches.</p>
                 </div>
               </div>
 
               <div className="review-grid">
 
-                {/* BACKGROUND SUMMARY */}
+                {/* EDUCATION SUMMARY */}
 
                 <div className="review-card">
                   <div className="review-card-header">
-                    <span className="review-label">
-                      BACKGROUND
-                    </span>
+                    <span className="review-label">EDUCATION</span>
 
                     <button
                       type="button"
                       className="edit-response"
                       onClick={() => editStep(0)}
                     >
-                      Edit responses
+                      Edit
                     </button>
                   </div>
 
-                  {hasBackgroundInformation ? (
-                    <div className="review-background">
-                      {educationLabel && (
-                        <div className="review-detail">
-                          <span>Education</span>
-                          <strong>{educationLabel}</strong>
-                        </div>
-                      )}
-
-                      {careerStageLabel && (
-                        <div className="review-detail">
-                          <span>Career stage</span>
-                          <strong>{careerStageLabel}</strong>
-                        </div>
-                      )}
-
-                      {experience && (
-                        <div className="review-detail">
-                          <span>Work experience</span>
-
-                          <strong>
-                            {experience === 'Less than 1'
-                              ? 'Less than 1 year'
-                              : experience}
-                          </strong>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <p className="optional-review-note">
-                      Optional background information was skipped.
-                    </p>
-                  )}
+                  <h3>{degreeLabel}</h3>
                 </div>
 
-                {/* OCCUPATION SUMMARY */}
+                {/* CURRENT JOB SUMMARY */}
 
                 <div className="review-card">
                   <div className="review-card-header">
-                    <span className="review-label">
-                      OCCUPATION
-                    </span>
+                    <span className="review-label">CURRENT JOB</span>
 
                     <button
                       type="button"
                       className="edit-response"
                       onClick={() => editStep(2)}
                     >
-                      Edit responses
+                      Edit
                     </button>
                   </div>
 
-                  <h3>{occupation}</h3>
-
-                  <div className="review-occupation-status">
-                    <span>✓</span>
-                    Occupation selected
-                  </div>
+                  {currentOccupation ? (
+                    <h3>{currentOccupation.label}</h3>
+                  ) : (
+                    <p className="optional-review-note">Skipped</p>
+                  )}
                 </div>
 
                 {/* WORK VALUES SUMMARY */}
 
                 <div className="review-card review-values-card">
                   <div className="review-card-header">
-                    <span className="review-label">
-                      YOUR WORK VALUES
-                    </span>
+                    <span className="review-label">WHAT MATTERS TO YOU</span>
 
                     <button
                       type="button"
                       className="edit-response"
                       onClick={() => editStep(1)}
                     >
-                      Edit responses
+                      Edit
                     </button>
                   </div>
 
                   <div className="review-values-grid">
-                    {workValueOptions
-                      .filter(
-                        (value) =>
-                          workValues[value.key] !== undefined
-                      )
-                      .map((value) => (
-                        <div
-                          className="review-value-item"
-                          key={value.key}
-                        >
-                          <span>{value.label}</span>
+                    {ratingFields.map((field) => {
+                      const key = ratingKey(field);
+                      const rating = ratings[key];
+                      const option = field.options?.find((o) => o.value === rating);
+                      return (
+                        <div className="review-value-item" key={key}>
+                          <span>{ratingName(field)}</span>
 
                           <div className="review-rating">
-                            <div
-                              className="review-rating-bars"
-                              aria-hidden="true"
-                            >
-                              {[1, 2, 3, 4, 5].map((rating) => (
+                            <div className="review-rating-bars" aria-hidden="true">
+                              {ratingOptions.map((step) => (
                                 <span
-                                  key={rating}
-                                  className={
-                                    rating <= workValues[value.key]
-                                      ? 'filled'
-                                      : ''
-                                  }
+                                  key={step.value}
+                                  className={Number(step.value) <= rating ? 'filled' : ''}
                                 />
                               ))}
                             </div>
 
-                            <strong>
-                              {workValues[value.key]}/5
+                            <strong title={option?.label}>
+                              {rating}/{ratingOptions.length}
                             </strong>
                           </div>
                         </div>
-                      ))}
+                      );
+                    })}
                   </div>
                 </div>
               </div>
-
-              {/* TEMPORARY SUBMISSION CONFIRMATION */}
-
-              {submitted && (
-                <div
-                  className="submission-confirmation"
-                  role="status"
-                >
-                  <span className="confirmation-icon">✓</span>
-
-                  <div>
-                    <h3>Assessment complete</h3>
-
-                    <p>
-                      Your responses are ready for the prototype
-                      demonstration. Prediction results will become
-                      available after model integration.
-                    </p>
-                  </div>
-                </div>
-              )}
             </>
           )}
 
           {/* VALIDATION MESSAGE */}
 
           {validationMessage && (
-            <div
-              className="assessment-validation"
-              role="alert"
-            >
+            <div className="assessment-validation" role="alert">
               {validationMessage}
             </div>
           )}
@@ -854,10 +690,7 @@ export default function Assessment() {
             ======================================== */}
 
         <div className="assessment-actions">
-          <p>
-            Provisional fields only. Responses are not yet
-            connected to the prediction model.
-          </p>
+          <p>Matches are based on survey patterns, not guarantees.</p>
 
           <div className="assessment-buttons">
             {currentStep > 0 && (
@@ -865,6 +698,7 @@ export default function Assessment() {
                 type="button"
                 className="assessment-back"
                 onClick={previousStep}
+                disabled={submitting}
               >
                 Back
               </button>
@@ -875,8 +709,11 @@ export default function Assessment() {
                 type="button"
                 className="assessment-next"
                 onClick={nextStep}
+                disabled={!form}
               >
-                Continue →
+                {currentStep === 2 && !currentOccupation && !searchTerm
+                  ? 'Skip →'
+                  : 'Continue →'}
               </button>
             )}
 
@@ -885,11 +722,9 @@ export default function Assessment() {
                 type="button"
                 className="assessment-next"
                 onClick={submitAssessment}
-                disabled={submitted}
+                disabled={submitting || !form}
               >
-                {submitted
-                  ? 'Assessment Complete ✓'
-                  : 'Submit Assessment →'}
+                {submitting ? 'Finding your matches…' : 'See My Matches →'}
               </button>
             )}
           </div>

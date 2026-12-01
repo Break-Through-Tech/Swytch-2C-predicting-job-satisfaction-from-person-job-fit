@@ -6,9 +6,11 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
+from contracts import RecommendRequest
 from inputs import build_model_row, salary_to_features
 from main import app
 from nscg_features import CATEGORICAL
+from recommend import TYPICAL_JOB, occupation_request, tier
 from schema import CATEGORICAL as CATEGORICAL_FIELDS, IMPORTANCE
 
 warnings.filterwarnings("ignore")
@@ -43,6 +45,14 @@ def test_schema_options_match_the_trained_encoder(client):
     trained = dict(zip(CATEGORICAL, encoder.categories_))
     for _api_name, (column, _label, options) in CATEGORICAL_FIELDS.items():
         assert {o["value"] for o in options} == set(trained[column]), column
+
+
+def test_schema_importance_questions_have_short_labels(client):
+    fields = {f["name"]: f for f in client.get("/schema").json()["fields"]}
+    assert fields["importance.salary"]["label"] == "How important is: Salary?"
+    assert fields["importance.salary"]["short_label"] == "Salary"
+    assert all(f["short_label"] for name, f in fields.items() if name.startswith("importance."))
+    assert fields["occupation_code"]["short_label"] is None
 
 
 def test_occupations(client):
@@ -167,3 +177,139 @@ def test_form_answers_reproduce_training_rows():
             if col == "log_salary":  # training clips implausibly low salaries at log($1,000)
                 truth = max(truth, np.log(1000))
             assert got[col] == pytest.approx(truth, nan_ok=True), (idx, col)
+
+
+# ----------------------------------------------------------------------------- /recommend
+SOFTWARE_DEVELOPERS = "110590"  # no O*NET Work Values
+OTHER_TEACHERS = "783000"  # 49.8% of respondents are offered health insurance
+VALUES_CHALLENGE = {"advancement": 4, "benefits": 2, "challenge": 4, "independence": 4, "location": 1,
+                    "responsibility": 4, "salary": 1, "security": 1, "society": 4}
+VALUES_SECURITY = {"advancement": 1, "benefits": 4, "challenge": 1, "independence": 1, "location": 4,
+                   "responsibility": 1, "salary": 4, "security": 4, "society": 1}
+BACHELORS = {"importance": VALUES_CHALLENGE, "highest_degree": "Bachelor's"}
+
+
+def recommend(client, **changes):
+    r = client.post("/recommend", json={**BACHELORS, **changes})
+    assert r.status_code == 200, r.json()
+    return r.json()
+
+
+@pytest.fixture(scope="module")
+def bachelors(client):
+    return recommend(client)
+
+
+def test_recommend_scores_every_occupation_with_work_values_once(client, bachelors):
+    occupations = client.get("/occupations").json()
+    scored = [o["code"] for o in bachelors["occupations"]]
+    assert len(scored) == len(set(scored)) == 126
+    assert {o["code"] for o in bachelors["not_scored"]} == {o["code"] for o in occupations if not o["has_work_values"]}
+    assert all(o["reason"] for o in bachelors["not_scored"])
+    scores = [o["score"] for o in bachelors["occupations"]]
+    assert scores == sorted(scores, reverse=True)
+
+
+def test_recommend_bands_are_thirds_of_the_scores(bachelors):
+    occupations = bachelors["occupations"]
+    assert [o["band"] for o in occupations] == ["strong"] * 42 + ["moderate"] * 42 + ["weak"] * 42
+
+
+@pytest.mark.parametrize("job_zone, expected", [
+    (5.0, "above"), (4.5, "above"), (4.49, "within"), (4.0, "within"), (3.5, "within"), (3.49, "below"), (2.0, "below"),
+])
+def test_tier_boundaries_for_a_bachelors_degree(job_zone, expected):
+    assert tier(job_zone, degree_zone=4) == expected
+
+
+def test_recommend_tiers_follow_the_degree(client, bachelors):
+    assert bachelors["degree_job_zone"] == 4
+    expected = {"above": lambda zone: zone >= 4.5, "below": lambda zone: zone < 3.5,
+                "within": lambda zone: 3.5 <= zone < 4.5}
+    for o in bachelors["occupations"]:
+        assert expected[o["tier"]](o["job_zone"]), (o["label"], o["tier"], o["job_zone"])
+    assert {o["tier"] for o in bachelors["occupations"]} == {"within", "above", "below"}
+
+    doctorate = recommend(client, highest_degree="Doctorate")
+    assert doctorate["degree_job_zone"] == 5
+    assert "above" not in {o["tier"] for o in doctorate["occupations"]}
+
+
+def test_recommend_degree_alone_does_not_reorder(client, bachelors):
+    """The degree only feeds the model as a person-only answer, which shifts every score by the same log-odds."""
+    doctorate = recommend(client, highest_degree="Doctorate")
+    assert [o["code"] for o in doctorate["occupations"]] == [o["code"] for o in bachelors["occupations"]]
+
+
+def test_recommend_different_values_give_different_matches(client, bachelors):
+    """Two people with opposite ratings share at most 6 of their top 10 occupations within reach (measured: 4)."""
+    security = recommend(client, importance=VALUES_SECURITY)
+
+    def top_within(body):
+        within = [o["code"] for o in body["occupations"] if o["tier"] == "within"]
+        return set(within[:10])
+
+    assert len(top_within(bachelors) & top_within(security)) <= 6
+
+
+def test_recommend_explains_values_and_typical_job(bachelors):
+    occupation = bachelors["occupations"][0]
+    assert set(occupation["typical_job"]) == set(TYPICAL_JOB)
+    assert occupation["n_respondents"] > 0
+    values = {v["work_value"]: v for v in occupation["values"]}
+    assert list(values) == ["Achievement", "Independence", "Recognition", "Relationships", "Working Conditions"]
+    assert values["Independence"]["related_ratings"] == ["independence", "responsibility"]
+    assert values["Working Conditions"]["related_ratings"] == ["salary", "benefits", "security"]
+    assert all(isinstance(v["level_vs_typical_job"], float) for v in values.values())
+    assert any("not guarantees" in note for note in bachelors["notes"])
+
+
+def test_occupation_request_uses_the_typical_job(client):
+    store = app.state.store
+    teachers = store.occupation_by_code[OTHER_TEACHERS]
+    req = occupation_request(RecommendRequest(**BACHELORS), teachers)
+    assert req.salary == teachers["typical_salary"] and req.hours_per_week == teachers["typical_hours"]
+    assert teachers["share_health_insurance"] < 0.5 and req.offers_health_insurance is False
+    assert teachers["share_pension"] >= 0.5 and req.offers_pension is True
+    assert req.importance.model_dump() == VALUES_CHALLENGE and req.highest_degree == "Bachelor's"
+
+
+def test_recommend_current_occupation_is_scored_separately(client, bachelors):
+    body = recommend(client, current_occupation_code=CIVIL_ENGINEERS)
+    assert body["current"]["code"] == CIVIL_ENGINEERS
+    assert CIVIL_ENGINEERS not in {o["code"] for o in body["occupations"]}
+    assert len(body["occupations"]) == len(bachelors["occupations"]) - 1
+    in_full_list = next(o for o in bachelors["occupations"] if o["code"] == CIVIL_ENGINEERS)
+    assert body["current"]["band"] == in_full_list["band"]
+
+
+def test_recommend_current_occupation_without_work_values(client):
+    body = recommend(client, current_occupation_code=SOFTWARE_DEVELOPERS)
+    assert body["current"] is None
+    assert any("couldn't be scored" in note for note in body["notes"])
+
+
+@pytest.mark.parametrize("change, field", [
+    ({"importance": {**VALUES_CHALLENGE, "salary": 5}}, "importance.salary"),
+    ({"importance": {k: v for k, v in VALUES_CHALLENGE.items() if k != "society"}}, "importance.society"),
+    ({"highest_degree": "High school"}, "highest_degree"),
+    ({"age": 30}, "age"),
+    ({"current_occupation_code": "not-a-code"}, "current_occupation_code"),
+])
+def test_recommend_rejects_invalid_input(client, change, field):
+    r = client.post("/recommend", json={**BACHELORS, **change})
+    assert r.status_code == 422
+    assert r.json()["detail"][0]["field"] == field
+
+
+def test_recommend_requires_a_degree(client):
+    r = client.post("/recommend", json={"importance": VALUES_CHALLENGE})
+    assert r.status_code == 422 and r.json()["detail"][0]["field"] == "highest_degree"
+
+
+def test_occupations_json_has_typical_job_details(client):
+    occupations = app.state.store.occupations
+    assert len(occupations) == 129
+    for occupation in occupations:
+        assert all(key in occupation for key in [*TYPICAL_JOB, "n_respondents"]), occupation["code"]
+        assert occupation["n_respondents"] > 0 and occupation["typical_salary"] > 0, occupation["code"]
