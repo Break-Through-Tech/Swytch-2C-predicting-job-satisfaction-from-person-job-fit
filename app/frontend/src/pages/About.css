@@ -215,16 +215,6 @@
   margin-bottom: 14px;
 }
 
-.about-dataset-pending {
-  background: #fafbfd;
-  border: 1px dashed #c9d6e4;
-}
-
-.about-dataset-pending h3 {
-  color: #71849e;
-  font-size: 19px;
-}
-
 .about-responsible-notice {
   background: #f2f7fb;
   border-left: 3px solid #a9cfe5;
