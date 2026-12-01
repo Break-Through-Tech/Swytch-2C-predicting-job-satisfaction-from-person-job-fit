@@ -90,7 +90,8 @@ NUMBERS = {
 
 
 def _field(name, label, type_, group, **kw):
-    return {"name": name, "label": label, "type": type_, "group": group, "required": False,
+    """short_label: a short name for fields whose label is a full question (the importance ratings), else None."""
+    return {"name": name, "label": label, "short_label": None, "type": type_, "group": group, "required": False,
             "options": None, "min": None, "max": None, "default": None, "help": None, **kw}
 
 
@@ -115,7 +116,7 @@ def build_fields():
         fields.append(_field(name, label, "boolean", group))
     for name, _, label, hlp in IMPORTANCE:
         fields.append(_field(f"importance.{name}", f"How important is: {label}?", "select", "What you value",
-                             options=IMPORTANCE_OPTIONS, help=hlp))
+                             short_label=label, options=IMPORTANCE_OPTIONS, help=hlp))
     return fields
 
 

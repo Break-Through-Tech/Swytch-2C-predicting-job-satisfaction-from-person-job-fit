@@ -77,7 +77,9 @@ The expected performance of these models is the nested cross-validation table be
 ### `GET /schema`
 
 Everything the frontend needs to build the form. `type` is one of `occupation`, `number`, `select`, `boolean`.
-Field names with a dot (`importance.salary`) are nested in the `/predict` request.
+Field names with a dot (`importance.salary`) are nested in the `/predict` request. Every field also has
+`short_label`: a short name for the importance questions (`"Salary"`), so the frontend doesn't have to parse the
+question text; it is `null` for the other fields.
 
 ```json
 {"fields": [
@@ -87,7 +89,7 @@ Field names with a dot (`importance.salary`) are nested in the `/predict` reques
    "options": null, "min": 0, "max": 100000000, "default": null, "help": "Before taxes; 0 if you report none"},
   {"name": "employer_size", "label": "Employer size", "type": "select", "group": "Your job", "required": false,
    "options": [{"value": 1, "label": "10 or fewer employees"}, "..."], "min": null, "max": null, "default": null, "help": null},
-  {"name": "importance.salary", "label": "How important is: Salary?", "type": "select", "group": "What you value",
+  {"name": "importance.salary", "label": "How important is: Salary?", "short_label": "Salary", "type": "select", "group": "What you value",
    "required": false, "options": [{"value": 4, "label": "Very important"}, {"value": 3, "label": "Somewhat important"},
    {"value": 2, "label": "Somewhat unimportant"}, {"value": 1, "label": "Not important at all"}],
    "min": null, "max": null, "default": null, "help": null}
