@@ -1,0 +1,86 @@
+.carousel {
+  min-width: 0;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.carousel-position {
+  color: #71849e;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 2px;
+  border: 1px solid #dce6f0;
+  border-radius: 50%;
+  background: white;
+  color: #102b4e;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-button:hover:not(:disabled) {
+  border-color: #0878bd;
+  color: #0878bd;
+}
+
+.carousel-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.carousel-button:focus-visible,
+.carousel-track:focus-visible {
+  outline: 2px solid #0878bd;
+  outline-offset: 3px;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none; /* the buttons and swiping replace the scrollbar */
+  border-radius: 14px;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* three slides per view; fewer on narrow screens */
+.carousel-track > * {
+  flex: 0 0 calc((100% - 2 * 14px) / 3);
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1000px) {
+  .carousel-track > * {
+    flex-basis: calc((100% - 14px) / 2);
+  }
+}
+
+/* on phones, one slide with a sliver of the next, which hints that the row can be swiped */
+@media (max-width: 600px) {
+  .carousel-track > * {
+    flex-basis: 88%;
+  }
+}
