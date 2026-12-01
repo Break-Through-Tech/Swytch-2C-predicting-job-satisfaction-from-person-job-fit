@@ -10,7 +10,15 @@
   "Support": 4.33,
   "Working Conditions": 5.0,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 130000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.955,
+  "share_pension": 0.903,
+  "share_profit_sharing": 0.347,
+  "share_paid_leave": 0.989,
+  "n_respondents": 176
  },
  {
   "code": "510820",
@@ -23,7 +31,15 @@
   "Support": 5.0,
   "Working Conditions": 5.5,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 129750.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.975,
+  "share_pension": 0.865,
+  "share_profit_sharing": 0.295,
+  "share_paid_leave": 0.979,
+  "n_respondents": 679
  },
  {
   "code": "210210",
@@ -36,7 +52,15 @@
   "Support": 3.776666666666667,
   "Working Conditions": 4.666666666666667,
   "job_zone": 4.666666666666667,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 85250.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.903,
+  "share_pension": 0.816,
+  "share_profit_sharing": 0.281,
+  "share_paid_leave": 0.906,
+  "n_respondents": 331
  },
  {
   "code": "442310",
@@ -49,7 +73,15 @@
   "Support": 3.0,
   "Working Conditions": 5.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 65000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.82,
+  "share_pension": 0.73,
+  "share_profit_sharing": 0.205,
+  "share_paid_leave": 0.795,
+  "n_respondents": 122
  },
  {
   "code": "650810",
@@ -62,7 +94,15 @@
   "Support": 3.665,
   "Working Conditions": 5.335,
   "job_zone": 4.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 85000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.826,
+  "share_pension": 0.713,
+  "share_profit_sharing": 0.356,
+  "share_paid_leave": 0.883,
+  "n_respondents": 436
  },
  {
   "code": "321920",
@@ -75,7 +115,15 @@
   "Support": 3.0,
   "Working Conditions": 5.0,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 97783.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.95,
+  "share_pension": 0.874,
+  "share_profit_sharing": 0.126,
+  "share_paid_leave": 0.966,
+  "n_respondents": 119
  },
  {
   "code": "220220",
@@ -88,7 +136,15 @@
   "Support": 3.67,
   "Working Conditions": 5.67,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 95000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.961,
+  "share_pension": 0.751,
+  "share_profit_sharing": 0.272,
+  "share_paid_leave": 0.942,
+  "n_respondents": 591
  },
  {
   "code": "570840",
@@ -101,7 +157,15 @@
   "Support": 5.0,
   "Working Conditions": 5.33,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 110000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.975,
+  "share_pension": 0.748,
+  "share_profit_sharing": 0.27,
+  "share_paid_leave": 0.935,
+  "n_respondents": 278
  },
  {
   "code": "220230",
@@ -114,7 +178,15 @@
   "Support": 3.611666666666667,
   "Working Conditions": 4.888333333333333,
   "job_zone": 4.666666666666667,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 75000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.917,
+  "share_pension": 0.755,
+  "share_profit_sharing": 0.143,
+  "share_paid_leave": 0.875,
+  "n_respondents": 913
  },
  {
   "code": "780310",
@@ -127,7 +199,15 @@
   "Support": 5.0,
   "Working Conditions": 3.67,
   "job_zone": 3.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 54000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.763,
+  "share_pension": 0.684,
+  "share_profit_sharing": 0.215,
+  "share_paid_leave": 0.833,
+  "n_respondents": 455
  },
  {
   "code": "520850",
@@ -140,7 +220,15 @@
   "Support": 4.0,
   "Working Conditions": 5.33,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 125000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.965,
+  "share_pension": 0.886,
+  "share_profit_sharing": 0.404,
+  "share_paid_leave": 0.953,
+  "n_respondents": 579
  },
  {
   "code": "311930",
@@ -153,7 +241,15 @@
   "Support": 4.67,
   "Working Conditions": 5.17,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 92000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.947,
+  "share_pension": 0.835,
+  "share_profit_sharing": 0.293,
+  "share_paid_leave": 0.949,
+  "n_respondents": 962
  },
  {
   "code": "530860",
@@ -166,7 +262,15 @@
   "Support": 4.443333333333333,
   "Working Conditions": 5.4433333333333325,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 100044.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.922,
+  "share_pension": 0.864,
+  "share_profit_sharing": 0.344,
+  "share_paid_leave": 0.936,
+  "n_respondents": 1429
  },
  {
   "code": "750400",
@@ -179,7 +283,15 @@
   "Support": 3.5,
   "Working Conditions": 5.0,
   "job_zone": 4.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 55000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.607,
+  "share_pension": 0.601,
+  "share_profit_sharing": 0.081,
+  "share_paid_leave": 0.782,
+  "n_respondents": 298
  },
  {
   "code": "110510",
@@ -192,7 +304,15 @@
   "Support": 4.67,
   "Working Conditions": 5.67,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 133000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.963,
+  "share_pension": 0.848,
+  "share_profit_sharing": 0.31,
+  "share_paid_leave": 0.924,
+  "n_respondents": 407
  },
  {
   "code": "621420",
@@ -205,7 +325,15 @@
   "Support": 5.67,
   "Working Conditions": 6.5,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 170000.0,
+  "typical_hours": 41.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.971,
+  "share_pension": 0.862,
+  "share_profit_sharing": 0.37,
+  "share_paid_leave": 0.981,
+  "n_respondents": 727
  },
  {
   "code": "540870",
@@ -218,7 +346,15 @@
   "Support": 5.0,
   "Working Conditions": 6.0,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 156700.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.954,
+  "share_pension": 0.839,
+  "share_profit_sharing": 0.5,
+  "share_paid_leave": 0.952,
+  "n_respondents": 436
  },
  {
   "code": "110520",
@@ -231,7 +367,15 @@
   "Support": 4.665,
   "Working Conditions": 5.0,
   "job_zone": 3.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 130000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.94,
+  "share_pension": 0.865,
+  "share_profit_sharing": 0.331,
+  "share_paid_leave": 0.94,
+  "n_respondents": 133
  },
  {
   "code": "640530",
@@ -244,7 +388,15 @@
   "Support": 5.0,
   "Working Conditions": 5.5,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 125000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.943,
+  "share_pension": 0.83,
+  "share_profit_sharing": 0.339,
+  "share_paid_leave": 0.944,
+  "n_respondents": 700
  },
  {
   "code": "110540",
@@ -257,7 +409,15 @@
   "Support": 5.0,
   "Working Conditions": 4.92,
   "job_zone": 3.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 76250.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.922,
+  "share_pension": 0.838,
+  "share_profit_sharing": 0.264,
+  "share_paid_leave": 0.922,
+  "n_respondents": 599
  },
  {
   "code": "110550",
@@ -270,7 +430,15 @@
   "Support": 4.665,
   "Working Conditions": 4.835,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 105500.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.934,
+  "share_pension": 0.861,
+  "share_profit_sharing": 0.291,
+  "share_paid_leave": 0.919,
+  "n_respondents": 938
  },
  {
   "code": "230240",
@@ -283,7 +451,15 @@
   "Support": 3.4175,
   "Working Conditions": 4.8325,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 66000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.889,
+  "share_pension": 0.863,
+  "share_profit_sharing": 0.119,
+  "share_paid_leave": 0.916,
+  "n_respondents": 226
  },
  {
   "code": "784010",
@@ -296,7 +472,15 @@
   "Support": 4.661147540983606,
   "Working Conditions": 3.2606557377049183,
   "job_zone": 2.1475409836065573,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 80000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.686,
+  "share_pension": 0.611,
+  "share_profit_sharing": 0.253,
+  "share_paid_leave": 0.712,
+  "n_respondents": 229
  },
  {
   "code": "750700",
@@ -309,7 +493,15 @@
   "Support": 3.6019999999999994,
   "Working Conditions": 4.566,
   "job_zone": 4.8,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 60000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.697,
+  "share_pension": 0.648,
+  "share_profit_sharing": 0.112,
+  "share_paid_leave": 0.708,
+  "n_respondents": 1190
  },
  {
   "code": "121770",
@@ -322,7 +514,15 @@
   "Support": 4.0,
   "Working Conditions": 4.58,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 135000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.959,
+  "share_pension": 0.818,
+  "share_profit_sharing": 0.336,
+  "share_paid_leave": 0.946,
+  "n_respondents": 411
  },
  {
   "code": "110560",
@@ -335,7 +535,15 @@
   "Support": 4.223333333333334,
   "Working Conditions": 5.22,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 97000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.917,
+  "share_pension": 0.827,
+  "share_profit_sharing": 0.263,
+  "share_paid_leave": 0.926,
+  "n_respondents": 312
  },
  {
   "code": "611110",
@@ -348,7 +556,15 @@
   "Support": 4.762142857142857,
   "Working Conditions": 5.6310714285714285,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 125000.0,
+  "typical_hours": 42.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.767,
+  "share_pension": 0.658,
+  "share_profit_sharing": 0.213,
+  "share_paid_leave": 0.731,
+  "n_respondents": 1564
  },
  {
   "code": "641010",
@@ -361,7 +577,15 @@
   "Support": 4.723333333333334,
   "Working Conditions": 4.193333333333333,
   "job_zone": 3.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 70000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.874,
+  "share_pension": 0.78,
+  "share_profit_sharing": 0.33,
+  "share_paid_leave": 0.934,
+  "n_respondents": 182
  },
  {
   "code": "412320",
@@ -374,7 +598,15 @@
   "Support": 3.0,
   "Working Conditions": 5.67,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 122250.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.943,
+  "share_pension": 0.818,
+  "share_profit_sharing": 0.122,
+  "share_paid_leave": 0.895,
+  "n_respondents": 352
  },
  {
   "code": "711460",
@@ -387,7 +619,15 @@
   "Support": 3.8866666666666667,
   "Working Conditions": 5.5,
   "job_zone": 4.666666666666667,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 95000.0,
+  "typical_hours": 46.5,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.962,
+  "share_pension": 0.918,
+  "share_profit_sharing": 0.062,
+  "share_paid_leave": 0.974,
+  "n_respondents": 390
  },
  {
   "code": "540890",
@@ -400,7 +640,15 @@
   "Support": 4.556666666666667,
   "Working Conditions": 5.113333333333333,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 130000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.958,
+  "share_pension": 0.886,
+  "share_profit_sharing": 0.407,
+  "share_paid_leave": 0.963,
+  "n_respondents": 1916
  },
  {
   "code": "641000",
@@ -413,7 +661,15 @@
   "Support": 5.082857142857143,
   "Working Conditions": 4.481428571428571,
   "job_zone": 3.142857142857143,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 106000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.934,
+  "share_pension": 0.811,
+  "share_profit_sharing": 0.402,
+  "share_paid_leave": 0.938,
+  "n_respondents": 1183
  },
  {
   "code": "621430",
@@ -426,7 +682,15 @@
   "Support": 4.335,
   "Working Conditions": 6.085,
   "job_zone": 4.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 147500.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.975,
+  "share_pension": 0.906,
+  "share_profit_sharing": 0.44,
+  "share_paid_leave": 0.989,
+  "n_respondents": 1250
  },
  {
   "code": "570900",
@@ -439,7 +703,15 @@
   "Support": 4.33,
   "Working Conditions": 5.67,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 98000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.92,
+  "share_pension": 0.896,
+  "share_profit_sharing": 0.273,
+  "share_paid_leave": 0.944,
+  "n_respondents": 249
  },
  {
   "code": "321940",
@@ -452,7 +724,15 @@
   "Support": 3.1675,
   "Working Conditions": 4.8774999999999995,
   "job_zone": 4.75,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 90000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.897,
+  "share_pension": 0.846,
+  "share_profit_sharing": 0.241,
+  "share_paid_leave": 0.915,
+  "n_respondents": 319
  },
  {
   "code": "781100",
@@ -465,7 +745,15 @@
   "Support": 4.270833333333333,
   "Working Conditions": 3.0216666666666665,
   "job_zone": 2.0833333333333335,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 60000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.602,
+  "share_pension": 0.551,
+  "share_profit_sharing": 0.191,
+  "share_paid_leave": 0.61,
+  "n_respondents": 593
  },
  {
   "code": "721510",
@@ -478,7 +766,15 @@
   "Support": 4.321538461538461,
   "Working Conditions": 4.39,
   "job_zone": 3.9375,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 99300.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.874,
+  "share_pension": 0.811,
+  "share_profit_sharing": 0.285,
+  "share_paid_leave": 0.899,
+  "n_respondents": 2038
  },
  {
   "code": "782210",
@@ -491,7 +787,15 @@
   "Support": 3.605,
   "Working Conditions": 2.46375,
   "job_zone": 2.125,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 30000.0,
+  "typical_hours": 35.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.41,
+  "share_pension": 0.353,
+  "share_profit_sharing": 0.118,
+  "share_paid_leave": 0.488,
+  "n_respondents": 346
  },
  {
   "code": "321950",
@@ -504,7 +808,15 @@
   "Support": 2.665,
   "Working Conditions": 5.25,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 87000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.936,
+  "share_pension": 0.785,
+  "share_profit_sharing": 0.196,
+  "share_paid_leave": 0.9,
+  "n_respondents": 219
  },
  {
   "code": "611130",
@@ -517,7 +829,15 @@
   "Support": 5.036086956521739,
   "Working Conditions": 4.197826086956522,
   "job_zone": 3.2666666666666666,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 60000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.841,
+  "share_pension": 0.792,
+  "share_profit_sharing": 0.218,
+  "share_paid_leave": 0.879,
+  "n_respondents": 999
  },
  {
   "code": "550910",
@@ -530,7 +850,15 @@
   "Support": 4.72,
   "Working Conditions": 5.555,
   "job_zone": 4.166666666666667,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 103000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.943,
+  "share_pension": 0.89,
+  "share_profit_sharing": 0.417,
+  "share_paid_leave": 0.964,
+  "n_respondents": 336
  },
  {
   "code": "110570",
@@ -543,7 +871,15 @@
   "Support": 5.33,
   "Working Conditions": 5.67,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 120000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.97,
+  "share_pension": 0.892,
+  "share_profit_sharing": 0.302,
+  "share_paid_leave": 0.972,
+  "n_respondents": 361
  },
  {
   "code": "784020",
@@ -556,7 +892,15 @@
   "Support": 4.7428,
   "Working Conditions": 3.6683999999999997,
   "job_zone": 2.62,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 60000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.718,
+  "share_pension": 0.641,
+  "share_profit_sharing": 0.194,
+  "share_paid_leave": 0.762,
+  "n_respondents": 206
  },
  {
   "code": "781200",
@@ -569,7 +913,15 @@
   "Support": 4.13,
   "Working Conditions": 5.332,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 140000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.781,
+  "share_pension": 0.693,
+  "share_profit_sharing": 0.237,
+  "share_paid_leave": 0.809,
+  "n_respondents": 1192
  },
  {
   "code": "781250",
@@ -582,7 +934,15 @@
   "Support": 4.665,
   "Working Conditions": 4.165,
   "job_zone": 2.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 70000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.857,
+  "share_pension": 0.777,
+  "share_profit_sharing": 0.23,
+  "share_paid_leave": 0.892,
+  "n_respondents": 287
  },
  {
   "code": "781300",
@@ -595,7 +955,15 @@
   "Support": 3.9,
   "Working Conditions": 4.516,
   "job_zone": 4.4,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 51000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.791,
+  "share_pension": 0.749,
+  "share_profit_sharing": 0.068,
+  "share_paid_leave": 0.834,
+  "n_respondents": 235
  },
  {
   "code": "570920",
@@ -608,7 +976,15 @@
   "Support": 4.83,
   "Working Conditions": 5.17,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 122500.0,
+  "typical_hours": 41.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.947,
+  "share_pension": 0.763,
+  "share_profit_sharing": 0.263,
+  "share_paid_leave": 0.947,
+  "n_respondents": 38
  },
  {
   "code": "570930",
@@ -621,7 +997,15 @@
   "Support": 5.67,
   "Working Conditions": 5.33,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 110000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.967,
+  "share_pension": 0.829,
+  "share_profit_sharing": 0.398,
+  "share_paid_leave": 0.967,
+  "n_respondents": 246
  },
  {
   "code": "121720",
@@ -634,7 +1018,15 @@
   "Support": 2.33,
   "Working Conditions": 5.33,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 123000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.935,
+  "share_pension": 0.783,
+  "share_profit_sharing": 0.239,
+  "share_paid_leave": 0.739,
+  "n_respondents": 46
  },
  {
   "code": "560940",
@@ -647,7 +1039,15 @@
   "Support": 3.776666666666667,
   "Working Conditions": 5.5566666666666675,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 112000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.96,
+  "share_pension": 0.874,
+  "share_profit_sharing": 0.397,
+  "share_paid_leave": 0.965,
+  "n_respondents": 2106
  },
  {
   "code": "621440",
@@ -660,7 +1060,15 @@
   "Support": 5.67,
   "Working Conditions": 6.0,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 118000.0,
+  "typical_hours": 42.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.946,
+  "share_pension": 0.867,
+  "share_profit_sharing": 0.252,
+  "share_paid_leave": 0.945,
+  "n_respondents": 743
  },
  {
   "code": "220250",
@@ -673,7 +1081,15 @@
   "Support": 3.83,
   "Working Conditions": 5.0,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 95000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.95,
+  "share_pension": 0.787,
+  "share_profit_sharing": 0.219,
+  "share_paid_leave": 0.916,
+  "n_respondents": 680
  },
  {
   "code": "570950",
@@ -686,7 +1102,15 @@
   "Support": 5.67,
   "Working Conditions": 5.83,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 90000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.758,
+  "share_pension": 0.848,
+  "share_profit_sharing": 0.242,
+  "share_paid_leave": 0.788,
+  "n_respondents": 33
  },
  {
   "code": "752410",
@@ -699,7 +1123,15 @@
   "Support": 4.415,
   "Working Conditions": 4.335,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 62400.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.785,
+  "share_pension": 0.713,
+  "share_profit_sharing": 0.124,
+  "share_paid_leave": 0.809,
+  "n_respondents": 659
  },
  {
   "code": "762030",
@@ -712,7 +1144,15 @@
   "Support": 3.002,
   "Working Conditions": 3.0,
   "job_zone": 2.4,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 80000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.82,
+  "share_pension": 0.729,
+  "share_profit_sharing": 0.276,
+  "share_paid_leave": 0.85,
+  "n_respondents": 851
  },
  {
   "code": "621450",
@@ -725,7 +1165,15 @@
   "Support": 4.333333333333333,
   "Working Conditions": 5.386666666666667,
   "job_zone": 4.333333333333333,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 120500.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.985,
+  "share_pension": 0.924,
+  "share_profit_sharing": 0.313,
+  "share_paid_leave": 0.99,
+  "n_respondents": 396
  },
  {
   "code": "110580",
@@ -738,7 +1186,15 @@
   "Support": 5.33,
   "Working Conditions": 5.5,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 98135.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.947,
+  "share_pension": 0.877,
+  "share_profit_sharing": 0.236,
+  "share_paid_leave": 0.954,
+  "n_respondents": 415
  },
  {
   "code": "570960",
@@ -751,7 +1207,15 @@
   "Support": 5.33,
   "Working Conditions": 5.17,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 120320.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.989,
+  "share_pension": 0.904,
+  "share_profit_sharing": 0.16,
+  "share_paid_leave": 0.968,
+  "n_respondents": 94
  },
  {
   "code": "121730",
@@ -764,7 +1228,15 @@
   "Support": 3.33,
   "Working Conditions": 5.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 107000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.962,
+  "share_pension": 0.868,
+  "share_profit_sharing": 0.272,
+  "share_paid_leave": 0.968,
+  "n_respondents": 371
  },
  {
   "code": "110610",
@@ -777,7 +1249,15 @@
   "Support": 4.443333333333333,
   "Working Conditions": 4.931666666666667,
   "job_zone": 3.8,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 120500.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.935,
+  "share_pension": 0.839,
+  "share_profit_sharing": 0.34,
+  "share_paid_leave": 0.937,
+  "n_respondents": 1162
  },
  {
   "code": "641030",
@@ -790,7 +1270,15 @@
   "Support": 5.3340000000000005,
   "Working Conditions": 4.534000000000001,
   "job_zone": 3.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 110000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.92,
+  "share_pension": 0.825,
+  "share_profit_sharing": 0.347,
+  "share_paid_leave": 0.922,
+  "n_respondents": 1050
  },
  {
   "code": "570990",
@@ -803,7 +1291,15 @@
   "Support": 3.9255555555555555,
   "Working Conditions": 5.557777777777777,
   "job_zone": 4.222222222222222,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 120000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.947,
+  "share_pension": 0.851,
+  "share_profit_sharing": 0.356,
+  "share_paid_leave": 0.95,
+  "n_respondents": 806
  },
  {
   "code": "611140",
@@ -816,7 +1312,15 @@
   "Support": 4.734,
   "Working Conditions": 3.7272000000000003,
   "job_zone": 2.92,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 63000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.778,
+  "share_pension": 0.716,
+  "share_profit_sharing": 0.179,
+  "share_paid_leave": 0.81,
+  "n_respondents": 1754
  },
  {
   "code": "220270",
@@ -829,7 +1333,15 @@
   "Support": null,
   "Working Conditions": null,
   "job_zone": null,
-  "has_work_values": false
+  "has_work_values": false,
+  "typical_salary": 101000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.943,
+  "share_pension": 0.784,
+  "share_profit_sharing": 0.289,
+  "share_paid_leave": 0.923,
+  "n_respondents": 509
  },
  {
   "code": "721530",
@@ -842,7 +1354,15 @@
   "Support": 4.122307692307692,
   "Working Conditions": 4.58,
   "job_zone": 3.75,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 106000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.904,
+  "share_pension": 0.83,
+  "share_profit_sharing": 0.295,
+  "share_paid_leave": 0.919,
+  "n_respondents": 3381
  },
  {
   "code": "121760",
@@ -855,7 +1375,15 @@
   "Support": 5.0,
   "Working Conditions": 5.0,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 115000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.937,
+  "share_pension": 0.797,
+  "share_profit_sharing": 0.215,
+  "share_paid_leave": 0.937,
+  "n_respondents": 79
  },
  {
   "code": "711470",
@@ -868,7 +1396,15 @@
   "Support": 4.468108108108108,
   "Working Conditions": 5.243243243243243,
   "job_zone": 3.7142857142857144,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 124000.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.947,
+  "share_pension": 0.862,
+  "share_profit_sharing": 0.316,
+  "share_paid_leave": 0.968,
+  "n_respondents": 2184
  },
  {
   "code": "785000",
@@ -881,7 +1417,15 @@
   "Support": null,
   "Working Conditions": null,
   "job_zone": null,
-  "has_work_values": false
+  "has_work_values": false,
+  "typical_salary": 67000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.772,
+  "share_pension": 0.698,
+  "share_profit_sharing": 0.164,
+  "share_paid_leave": 0.777,
+  "n_respondents": 377
  },
  {
   "code": "780330",
@@ -894,7 +1438,15 @@
   "Support": 4.350666666666667,
   "Working Conditions": 3.178,
   "job_zone": 2.311111111111111,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 51000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.814,
+  "share_pension": 0.772,
+  "share_profit_sharing": 0.208,
+  "share_paid_leave": 0.875,
+  "n_respondents": 1955
  },
  {
   "code": "341980",
@@ -907,7 +1459,15 @@
   "Support": 3.5533333333333332,
   "Working Conditions": 5.223333333333334,
   "job_zone": 4.333333333333333,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 86000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.953,
+  "share_pension": 0.78,
+  "share_profit_sharing": 0.178,
+  "share_paid_leave": 0.898,
+  "n_respondents": 236
  },
  {
   "code": "782230",
@@ -920,7 +1480,15 @@
   "Support": 3.7470270270270265,
   "Working Conditions": 3.0745945945945947,
   "job_zone": 2.358974358974359,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 40775.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.586,
+  "share_pension": 0.524,
+  "share_profit_sharing": 0.153,
+  "share_paid_leave": 0.624,
+  "n_respondents": 739
  },
  {
   "code": "452380",
@@ -933,7 +1501,15 @@
   "Support": 3.468,
   "Working Conditions": 4.534000000000001,
   "job_zone": 4.4,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 88000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.92,
+  "share_pension": 0.839,
+  "share_profit_sharing": 0.123,
+  "share_paid_leave": 0.909,
+  "n_respondents": 603
  },
  {
   "code": "783000",
@@ -946,7 +1522,15 @@
   "Support": 2.6666666666666665,
   "Working Conditions": 4.113333333333333,
   "job_zone": 3.6666666666666665,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 38000.0,
+  "typical_hours": 35.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.498,
+  "share_pension": 0.507,
+  "share_profit_sharing": 0.076,
+  "share_paid_leave": 0.555,
+  "n_respondents": 661
  },
  {
   "code": "721520",
@@ -959,7 +1543,15 @@
   "Support": 5.0,
   "Working Conditions": 4.665,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 86000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.912,
+  "share_pension": 0.841,
+  "share_profit_sharing": 0.254,
+  "share_paid_leave": 0.931,
+  "n_respondents": 769
  },
  {
   "code": "570970",
@@ -972,7 +1564,15 @@
   "Support": 5.0,
   "Working Conditions": 5.67,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 145800.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.931,
+  "share_pension": 0.931,
+  "share_profit_sharing": 0.306,
+  "share_paid_leave": 0.931,
+  "n_respondents": 72
  },
  {
   "code": "331960",
@@ -985,7 +1585,15 @@
   "Support": 3.67,
   "Working Conditions": 6.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 110500.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.938,
+  "share_pension": 0.696,
+  "share_profit_sharing": 0.125,
+  "share_paid_leave": 0.883,
+  "n_respondents": 240
  },
  {
   "code": "422350",
@@ -998,7 +1606,15 @@
   "Support": 2.33,
   "Working Conditions": 5.67,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 100000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.911,
+  "share_pension": 0.789,
+  "share_profit_sharing": 0.022,
+  "share_paid_leave": 0.867,
+  "n_respondents": 90
  },
  {
   "code": "282710",
@@ -1011,7 +1627,15 @@
   "Support": 3.67,
   "Working Conditions": 6.0,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 87092.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.923,
+  "share_pension": 0.904,
+  "share_profit_sharing": 0.058,
+  "share_paid_leave": 0.788,
+  "n_respondents": 52
  },
  {
   "code": "742720",
@@ -1024,7 +1648,15 @@
   "Support": 4.67,
   "Working Conditions": 5.83,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 59964.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.763,
+  "share_pension": 0.771,
+  "share_profit_sharing": 0.076,
+  "share_paid_leave": 0.588,
+  "n_respondents": 131
  },
  {
   "code": "382770",
@@ -1037,7 +1669,15 @@
   "Support": 2.67,
   "Working Conditions": 5.25,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 83553.0,
+  "typical_hours": 42.5,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.865,
+  "share_pension": 0.811,
+  "share_profit_sharing": 0.068,
+  "share_paid_leave": 0.635,
+  "n_respondents": 74
  },
  {
   "code": "282730",
@@ -1050,7 +1690,15 @@
   "Support": 3.67,
   "Working Conditions": 5.83,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 89000.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.903,
+  "share_pension": 0.831,
+  "share_profit_sharing": 0.069,
+  "share_paid_leave": 0.697,
+  "n_respondents": 360
  },
  {
   "code": "742740",
@@ -1063,7 +1711,15 @@
   "Support": 2.67,
   "Working Conditions": 5.0,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 120000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 44.0,
+  "share_health_insurance": 0.899,
+  "share_pension": 0.874,
+  "share_profit_sharing": 0.039,
+  "share_paid_leave": 0.705,
+  "n_respondents": 207
  },
  {
   "code": "382750",
@@ -1076,7 +1732,15 @@
   "Support": 3.33,
   "Working Conditions": 5.83,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 70000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.87,
+  "share_pension": 0.809,
+  "share_profit_sharing": 0.031,
+  "share_paid_leave": 0.648,
+  "n_respondents": 162
  },
  {
   "code": "182760",
@@ -1089,7 +1753,15 @@
   "Support": 3.33,
   "Working Conditions": 5.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 94000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.877,
+  "share_pension": 0.773,
+  "share_profit_sharing": 0.039,
+  "share_paid_leave": 0.623,
+  "n_respondents": 154
  },
  {
   "code": "482780",
@@ -1102,7 +1774,15 @@
   "Support": 2.67,
   "Working Conditions": 5.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 100000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.907,
+  "share_pension": 0.794,
+  "share_profit_sharing": 0.009,
+  "share_paid_leave": 0.598,
+  "n_respondents": 107
  },
  {
   "code": "742790",
@@ -1115,7 +1795,15 @@
   "Support": 3.33,
   "Working Conditions": 5.67,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 65000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 42.0,
+  "share_health_insurance": 0.772,
+  "share_pension": 0.722,
+  "share_profit_sharing": 0.044,
+  "share_paid_leave": 0.622,
+  "n_respondents": 180
  },
  {
   "code": "582800",
@@ -1128,7 +1816,15 @@
   "Support": 2.33,
   "Working Conditions": 5.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 104000.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.952,
+  "share_pension": 0.871,
+  "share_profit_sharing": 0.037,
+  "share_paid_leave": 0.68,
+  "n_respondents": 294
  },
  {
   "code": "742810",
@@ -1141,7 +1837,15 @@
   "Support": 3.33,
   "Working Conditions": 6.0,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 51244.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.785,
+  "share_pension": 0.741,
+  "share_profit_sharing": 0.081,
+  "share_paid_leave": 0.63,
+  "n_respondents": 135
  },
  {
   "code": "742820",
@@ -1154,7 +1858,15 @@
   "Support": 2.67,
   "Working Conditions": 4.83,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 68000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.92,
+  "share_pension": 0.781,
+  "share_profit_sharing": 0.044,
+  "share_paid_leave": 0.62,
+  "n_respondents": 137
  },
  {
   "code": "612870",
@@ -1167,7 +1879,15 @@
   "Support": 3.665,
   "Working Conditions": 5.835,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 94685.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.862,
+  "share_pension": 0.854,
+  "share_profit_sharing": 0.098,
+  "share_paid_leave": 0.799,
+  "n_respondents": 369
  },
  {
   "code": "742830",
@@ -1180,7 +1900,15 @@
   "Support": 3.33,
   "Working Conditions": 5.5,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 71898.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.9,
+  "share_pension": 0.812,
+  "share_profit_sharing": 0.012,
+  "share_paid_leave": 0.588,
+  "n_respondents": 80
  },
  {
   "code": "182860",
@@ -1193,7 +1921,15 @@
   "Support": 2.67,
   "Working Conditions": 4.83,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 74000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.91,
+  "share_pension": 0.823,
+  "share_profit_sharing": 0.034,
+  "share_paid_leave": 0.705,
+  "n_respondents": 322
  },
  {
   "code": "282970",
@@ -1206,7 +1942,15 @@
   "Support": 3.33,
   "Working Conditions": 5.5,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 80000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.778,
+  "share_pension": 0.711,
+  "share_profit_sharing": 0.067,
+  "share_paid_leave": 0.667,
+  "n_respondents": 45
  },
  {
   "code": "742990",
@@ -1219,7 +1963,15 @@
   "Support": 3.1670000000000003,
   "Working Conditions": 5.0329999999999995,
   "job_zone": 4.8,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 80000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 48.0,
+  "share_health_insurance": 0.88,
+  "share_pension": 0.815,
+  "share_profit_sharing": 0.053,
+  "share_paid_leave": 0.692,
+  "n_respondents": 357
  },
  {
   "code": "482980",
@@ -1232,7 +1984,15 @@
   "Support": 2.89,
   "Working Conditions": 5.503333333333333,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 75000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.882,
+  "share_pension": 0.808,
+  "share_profit_sharing": 0.065,
+  "share_paid_leave": 0.645,
+  "n_respondents": 245
  },
  {
   "code": "382890",
@@ -1245,7 +2005,15 @@
   "Support": 3.67,
   "Working Conditions": 5.67,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 79000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.925,
+  "share_pension": 0.757,
+  "share_profit_sharing": 0.019,
+  "share_paid_leave": 0.654,
+  "n_respondents": 107
  },
  {
   "code": "482900",
@@ -1258,7 +2026,15 @@
   "Support": 3.67,
   "Working Conditions": 6.0,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 69500.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 43.0,
+  "share_health_insurance": 0.882,
+  "share_pension": 0.691,
+  "share_profit_sharing": 0.029,
+  "share_paid_leave": 0.632,
+  "n_respondents": 68
  },
  {
   "code": "482910",
@@ -1271,7 +2047,15 @@
   "Support": 3.67,
   "Working Conditions": 5.33,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 73830.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 43.0,
+  "share_health_insurance": 0.86,
+  "share_pension": 0.773,
+  "share_profit_sharing": 0.053,
+  "share_paid_leave": 0.633,
+  "n_respondents": 150
  },
  {
   "code": "742880",
@@ -1284,7 +2068,15 @@
   "Support": 2.67,
   "Working Conditions": 4.83,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 50000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 39.5,
+  "share_health_insurance": 0.667,
+  "share_pension": 0.667,
+  "share_profit_sharing": 0.083,
+  "share_paid_leave": 0.5,
+  "n_respondents": 12
  },
  {
   "code": "482930",
@@ -1297,7 +2089,15 @@
   "Support": 2.67,
   "Working Conditions": 5.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 72500.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 40.0,
+  "share_health_insurance": 0.871,
+  "share_pension": 0.839,
+  "share_profit_sharing": 0.016,
+  "share_paid_leave": 0.694,
+  "n_respondents": 62
  },
  {
   "code": "784030",
@@ -1310,7 +2110,15 @@
   "Support": 4.763271028037384,
   "Working Conditions": 2.939158878504673,
   "job_zone": 2.1588785046728973,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 54000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.747,
+  "share_pension": 0.663,
+  "share_profit_sharing": 0.264,
+  "share_paid_leave": 0.789,
+  "n_respondents": 383
  },
  {
   "code": "782220",
@@ -1323,7 +2131,15 @@
   "Support": 4.972083333333333,
   "Working Conditions": 4.125416666666667,
   "job_zone": 2.6153846153846154,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 74125.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.871,
+  "share_pension": 0.883,
+  "share_profit_sharing": 0.158,
+  "share_paid_leave": 0.914,
+  "n_respondents": 419
  },
  {
   "code": "611150",
@@ -1336,7 +2152,15 @@
   "Support": 3.42,
   "Working Conditions": 5.29,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 80000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.727,
+  "share_pension": 0.67,
+  "share_profit_sharing": 0.075,
+  "share_paid_leave": 0.711,
+  "n_respondents": 546
  },
  {
   "code": "432360",
@@ -1349,7 +2173,15 @@
   "Support": 5.0,
   "Working Conditions": 6.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 72000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.684,
+  "share_pension": 0.547,
+  "share_profit_sharing": 0.098,
+  "share_paid_leave": 0.65,
+  "n_respondents": 468
  },
  {
   "code": "611120",
@@ -1362,7 +2194,15 @@
   "Support": 4.898260869565218,
   "Working Conditions": 4.899130434782609,
   "job_zone": 4.565217391304348,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 85000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.826,
+  "share_pension": 0.789,
+  "share_profit_sharing": 0.177,
+  "share_paid_leave": 0.844,
+  "n_respondents": 4048
  },
  {
   "code": "762020",
@@ -1375,7 +2215,15 @@
   "Support": 3.888333333333333,
   "Working Conditions": 2.6950000000000003,
   "job_zone": 2.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 35000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.582,
+  "share_pension": 0.542,
+  "share_profit_sharing": 0.259,
+  "share_paid_leave": 0.695,
+  "n_respondents": 594
  },
  {
   "code": "570980",
@@ -1388,7 +2236,15 @@
   "Support": 4.33,
   "Working Conditions": 5.33,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 120000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.968,
+  "share_pension": 0.857,
+  "share_profit_sharing": 0.408,
+  "share_paid_leave": 0.971,
+  "n_respondents": 314
  },
  {
   "code": "762000",
@@ -1401,7 +2257,15 @@
   "Support": 3.9599999999999995,
   "Working Conditions": 4.416666666666667,
   "job_zone": 3.4285714285714284,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 82000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.669,
+  "share_pension": 0.589,
+  "share_profit_sharing": 0.303,
+  "share_paid_leave": 0.665,
+  "n_respondents": 1147
  },
  {
   "code": "762010",
@@ -1414,7 +2278,15 @@
   "Support": 3.78,
   "Working Conditions": 4.613333333333333,
   "job_zone": 3.6666666666666665,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 95000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.858,
+  "share_pension": 0.792,
+  "share_profit_sharing": 0.322,
+  "share_paid_leave": 0.895,
+  "n_respondents": 506
  },
  {
   "code": "780320",
@@ -1427,7 +2299,15 @@
   "Support": 4.6659999999999995,
   "Working Conditions": 3.432,
   "job_zone": 2.4,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 41000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.751,
+  "share_pension": 0.692,
+  "share_profit_sharing": 0.164,
+  "share_paid_leave": 0.833,
+  "n_respondents": 574
  },
  {
   "code": "752400",
@@ -1440,7 +2320,15 @@
   "Support": 4.67,
   "Working Conditions": 4.886666666666667,
   "job_zone": 4.666666666666667,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 58000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.814,
+  "share_pension": 0.758,
+  "share_profit_sharing": 0.148,
+  "share_paid_leave": 0.85,
+  "n_respondents": 446
  },
  {
   "code": "442370",
@@ -1453,7 +2341,15 @@
   "Support": 2.67,
   "Working Conditions": 5.17,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 77300.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.924,
+  "share_pension": 0.697,
+  "share_profit_sharing": 0.106,
+  "share_paid_leave": 0.742,
+  "n_respondents": 66
  },
  {
   "code": "110590",
@@ -1466,7 +2362,15 @@
   "Support": null,
   "Working Conditions": null,
   "job_zone": 4.0,
-  "has_work_values": false
+  "has_work_values": false,
+  "typical_salary": 147935.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.962,
+  "share_pension": 0.837,
+  "share_profit_sharing": 0.353,
+  "share_paid_leave": 0.964,
+  "n_respondents": 4069
  },
  {
   "code": "121740",
@@ -1479,7 +2383,15 @@
   "Support": 3.0,
   "Working Conditions": 4.835,
   "job_zone": 5.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 130000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.944,
+  "share_pension": 0.854,
+  "share_profit_sharing": 0.193,
+  "share_paid_leave": 0.919,
+  "n_respondents": 322
  },
  {
   "code": "641020",
@@ -1492,7 +2404,15 @@
   "Support": 4.67,
   "Working Conditions": 3.58,
   "job_zone": 3.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 69712.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.939,
+  "share_pension": 0.818,
+  "share_profit_sharing": 0.197,
+  "share_paid_leave": 0.924,
+  "n_respondents": 66
  },
  {
   "code": "641040",
@@ -1505,7 +2425,15 @@
   "Support": 4.11,
   "Working Conditions": 4.333333333333333,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 81000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.929,
+  "share_pension": 0.906,
+  "share_profit_sharing": 0.176,
+  "share_paid_leave": 0.906,
+  "n_respondents": 85
  },
  {
   "code": "732520",
@@ -1518,7 +2446,15 @@
   "Support": 4.22,
   "Working Conditions": 4.78,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 58000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 43.0,
+  "share_health_insurance": 0.834,
+  "share_pension": 0.809,
+  "share_profit_sharing": 0.084,
+  "share_paid_leave": 0.866,
+  "n_respondents": 1086
  },
  {
   "code": "732570",
@@ -1531,7 +2467,15 @@
   "Support": 3.335,
   "Working Conditions": 4.75,
   "job_zone": 3.8,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 48000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 43.0,
+  "share_health_insurance": 0.696,
+  "share_pension": 0.69,
+  "share_profit_sharing": 0.088,
+  "share_paid_leave": 0.754,
+  "n_respondents": 171
  },
  {
   "code": "732510",
@@ -1544,7 +2488,15 @@
   "Support": 3.67,
   "Working Conditions": 4.335,
   "job_zone": 3.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 47000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.711,
+  "share_pension": 0.662,
+  "share_profit_sharing": 0.075,
+  "share_paid_leave": 0.868,
+  "n_respondents": 228
  },
  {
   "code": "632530",
@@ -1557,7 +2509,15 @@
   "Support": 4.67,
   "Working Conditions": 5.33,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 67000.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 42.0,
+  "share_health_insurance": 0.911,
+  "share_pension": 0.855,
+  "share_profit_sharing": 0.073,
+  "share_paid_leave": 0.932,
+  "n_respondents": 1397
  },
  {
   "code": "732550",
@@ -1570,7 +2530,15 @@
   "Support": 4.5,
   "Working Conditions": 5.08,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 62000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 44.0,
+  "share_health_insurance": 0.865,
+  "share_pension": 0.828,
+  "share_profit_sharing": 0.077,
+  "share_paid_leave": 0.877,
+  "n_respondents": 650
  },
  {
   "code": "632540",
@@ -1583,7 +2551,15 @@
   "Support": 4.67,
   "Working Conditions": 5.33,
   "job_zone": 4.0,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 68000.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 42.0,
+  "share_health_insurance": 0.923,
+  "share_pension": 0.868,
+  "share_profit_sharing": 0.044,
+  "share_paid_leave": 0.917,
+  "n_respondents": 363
  },
  {
   "code": "732560",
@@ -1596,7 +2572,15 @@
   "Support": 4.1675,
   "Working Conditions": 4.54,
   "job_zone": 4.333333333333333,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 60000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 42.0,
+  "share_health_insurance": 0.888,
+  "share_pension": 0.883,
+  "share_profit_sharing": 0.084,
+  "share_paid_leave": 0.931,
+  "n_respondents": 418
  },
  {
   "code": "640260",
@@ -1609,7 +2593,15 @@
   "Support": 4.732,
   "Working Conditions": 3.9299999999999997,
   "job_zone": 3.2,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 76500.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.946,
+  "share_pension": 0.807,
+  "share_profit_sharing": 0.256,
+  "share_paid_leave": 0.941,
+  "n_respondents": 663
  },
  {
   "code": "641970",
@@ -1622,7 +2614,15 @@
   "Support": 5.47875,
   "Working Conditions": 3.97875,
   "job_zone": 3.3333333333333335,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 85000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.889,
+  "share_pension": 0.821,
+  "share_profit_sharing": 0.308,
+  "share_paid_leave": 0.94,
+  "n_respondents": 117
  },
  {
   "code": "711410",
@@ -1635,7 +2635,15 @@
   "Support": 4.3325,
   "Working Conditions": 5.7475000000000005,
   "job_zone": 4.5,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 160000.0,
+  "typical_hours": 45.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.782,
+  "share_pension": 0.678,
+  "share_profit_sharing": 0.349,
+  "share_paid_leave": 0.839,
+  "n_respondents": 3673
  },
  {
   "code": "784050",
@@ -1648,7 +2656,15 @@
   "Support": 4.985319148936171,
   "Working Conditions": 3.456808510638298,
   "job_zone": 2.269230769230769,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 60000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.749,
+  "share_pension": 0.689,
+  "share_profit_sharing": 0.246,
+  "share_paid_leave": 0.759,
+  "n_respondents": 402
  },
  {
   "code": "110600",
@@ -1661,7 +2677,15 @@
   "Support": 4.0,
   "Working Conditions": 5.25,
   "job_zone": 3.6666666666666665,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 108000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.895,
+  "share_pension": 0.769,
+  "share_profit_sharing": 0.24,
+  "share_paid_leave": 0.883,
+  "n_respondents": 325
  },
  {
   "code": "770100",
@@ -1674,6 +2698,14 @@
   "Support": 3.3851282051282054,
   "Working Conditions": 4.363589743589744,
   "job_zone": 3.4878048780487805,
-  "has_work_values": true
+  "has_work_values": true,
+  "typical_salary": 61000.0,
+  "typical_hours": 40.0,
+  "typical_weeks": 52.0,
+  "share_health_insurance": 0.565,
+  "share_pension": 0.511,
+  "share_profit_sharing": 0.143,
+  "share_paid_leave": 0.601,
+  "n_respondents": 1206
  }
 ]

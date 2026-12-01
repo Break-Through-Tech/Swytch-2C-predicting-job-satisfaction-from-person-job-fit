@@ -7,9 +7,10 @@ Same recipe as the nested CV in nscg_lr_baseline.py, applied once to the full da
 
 Saved to app/backend/artifacts/:
   nscg_lr_A1.joblib, nscg_lr_A2.joblib   dict(pipeline, threshold, C, columns, n_train, prevalence, ...)
-  occupations.json                       one row per NCSES code with its O*NET Work Values + job zone,
-                                         so the API can map a picked occupation to model inputs without
-                                         the (gitignored) merged CSV
+  occupations.json                       one row per NCSES code with its O*NET Work Values + job zone and the
+                                         occupation's typical salary, hours, weeks and benefit shares (for
+                                         POST /recommend), so the API can map an occupation to model inputs
+                                         without the (gitignored) merged CSV
 
 These models have no held-out score of their own; their expected performance is the nested-CV table in
 results/nscg/nscg_lr_point_metrics.csv.
@@ -17,6 +18,7 @@ results/nscg/nscg_lr_point_metrics.csv.
 Usage:
     python src/models/nscg_lr_final.py
     python src/models/nscg_lr_final.py --data PATH --out DIR
+    python src/models/nscg_lr_final.py --occupations-only   # rebuild occupations.json, keep the models
 """
 import argparse
 import json
@@ -25,6 +27,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+import pandas as pd
 import sklearn
 from sklearn.base import clone
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
@@ -37,12 +40,34 @@ APP_MODELS = ["A1", "A2"]  # A2 = app model, A1 = "without fit" comparison
 WORK_VALUES = [c for c in ONET if c != "job_zone"]
 
 
+BENEFIT_SHARES = {"JOBINS": "share_health_insurance", "JOBPENS": "share_pension",
+                  "JOBPROFT": "share_profit_sharing", "JOBVAC": "share_paid_leave"}
+
+
+def typical_job_details(df):
+    """Per NCSES code: the median job the occupation's respondents reported (the recommender's job inputs).
+
+    Unweighted, like the pipeline's median imputer. Salary median skips the zero salaries, which are people
+    reporting no pay, not a typical job. Benefit columns are 0/1, so their mean is the share of respondents offered it.
+    """
+    salary = pd.to_numeric(df["SALARY"])
+    groups = df.assign(_salary=salary.where(salary > 0)).groupby("N3OCPR")
+    return pd.DataFrame({
+        "typical_salary": groups["_salary"].median().round(0),
+        "typical_hours": groups["HRSWK"].median(),
+        "typical_weeks": groups["WKSWK"].median(),
+        **{name: groups[col].mean().round(3) for col, name in BENEFIT_SHARES.items()},
+        "n_respondents": groups.size(),
+    })
+
+
 def build_occupation_table(df):
     """One row per NCSES code. O*NET values are constant within a code, so take the first row."""
     cols = ["ncses_label", *WORK_VALUES, "job_zone"]
     occ = df.groupby("N3OCPR")[cols].first()
     occ["has_work_values"] = occ[WORK_VALUES].notna().all(axis=1)
     occ.insert(1, "occ_group", occ.index.str[:2])
+    occ = occ.join(typical_job_details(df))
     occ = occ.reset_index().rename(columns={"N3OCPR": "code", "ncses_label": "label"})
     occ = occ.sort_values("label").astype(object).where(occ.notna(), None)
     return occ.to_dict(orient="records")
@@ -52,6 +77,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=ROOT / "data" / "processed" / "nscg2023_onet_clean.csv")
     ap.add_argument("--out", type=Path, default=ROOT / "app" / "backend" / "artifacts")
+    ap.add_argument("--occupations-only", action="store_true",
+                    help="only rewrite occupations.json; leave the saved models untouched")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -61,7 +88,7 @@ def main():
     df, y, _ = load_data(args.data)
     trained_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    for name in APP_MODELS:
+    for name in [] if args.occupations_only else APP_MODELS:
         spec = FEATURE_SETS[name]
         X = (df[spec["num"] + spec["cat"] + (FIT_COLS if spec["fit"] else [])]
              .loc[:, lambda d: ~d.columns.duplicated()].copy())
