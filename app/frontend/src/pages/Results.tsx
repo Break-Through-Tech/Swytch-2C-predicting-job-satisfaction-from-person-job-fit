@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { loadResult } from '../api';
 import type { Band, RecommendedOccupation, StoredResult } from '../api';
+import Carousel from '../components/Carousel';
 import './Results.css';
 
 const BANDS: Band[] = ['strong', 'moderate', 'weak'];
@@ -121,7 +122,7 @@ function CollapsedTier({ title, description, occupations, topWorkValues }: Group
 
       <p className="tier-description">{description}</p>
 
-      <div className="match-grid">
+      <Carousel label={title} count={occupations.length}>
         {occupations.map((occupation) => (
           <OccupationCard
             key={occupation.code}
@@ -130,7 +131,7 @@ function CollapsedTier({ title, description, occupations, topWorkValues }: Group
             showBand
           />
         ))}
-      </div>
+      </Carousel>
     </details>
   );
 }
@@ -265,7 +266,7 @@ export default function Results() {
               <p>{BAND_DESCRIPTION[band]}</p>
             </div>
 
-            <div className="match-grid">
+            <Carousel label={`${BAND_LABEL[band]} occupations`} count={inBand.length}>
               {inBand.map((occupation) => (
                 <OccupationCard
                   key={occupation.code}
@@ -273,7 +274,7 @@ export default function Results() {
                   topWorkValues={topWorkValues}
                 />
               ))}
-            </div>
+            </Carousel>
           </div>
         );
       })}
