@@ -6,6 +6,8 @@ answers and gets back the probability of being **very satisfied** from two model
 - **A2** (the app's main model): demographics + job + O*NET + the person's importance ratings + person-job fit terms
 - **A1** (the "without fit" comparison): the same without the ratings and fit terms
 
+`POST /recommend` uses A2 to rank every occupation for one person (the occupation recommender).
+
 ## Setup
 
 From the repo root:
@@ -30,7 +32,7 @@ The trained files are small (about 5 KB each), so they are committed in `artifac
 | File | What it is |
 |---|---|
 | `nscg_lr_A1.joblib`, `nscg_lr_A2.joblib` | dict with the fitted `pipeline`, decision `threshold`, `C`, the training `columns`, `sklearn_version` |
-| `occupations.json` | one row per NCSES occupation code with its O*NET Work Values and job zone (the lookup the model needs when someone picks an occupation) |
+| `occupations.json` | one row per NCSES occupation code with its O*NET Work Values and job zone (the lookup the model needs when someone picks an occupation), plus the occupation's typical salary, hours, weeks, benefit shares and respondent count (used by `/recommend`) |
 
 Current values (trained on all 79,800 employed respondents):
 
@@ -43,6 +45,7 @@ To retrain (needs `data/processed/nscg2023_onet_clean.csv`; rebuild it with `not
 
 ```bash
 python src/models/nscg_lr_final.py
+python src/models/nscg_lr_final.py --occupations-only   # rebuild occupations.json only; the models stay as they are
 ```
 
 `scikit-learn` is pinned in `requirements.txt` to the version that wrote the files. The API warns at startup if
@@ -166,6 +169,59 @@ Errors: invalid input returns **422** with the field name and a message.
 
 An unknown `occupation_code` also returns 422 (`field: "occupation_code"`).
 
+### `POST /recommend`
+
+Ranks every occupation for one person. The person's answers stay fixed; each occupation supplies its O*NET Work
+Values, Job Zone and its **typical** salary, hours, weeks and benefits (medians among its NSCG respondents; a benefit
+counts as offered when at least half of them have it).
+
+Request (everything except `current_occupation_code` is required):
+
+```json
+{"importance": {"advancement": 4, "benefits": 2, "challenge": 4, "independence": 4, "location": 1,
+                "responsibility": 4, "salary": 1, "security": 1, "society": 4},
+ "highest_degree": "Bachelor's",
+ "current_occupation_code": "530860"}
+```
+
+Why only these: in a logistic regression, answers about the person alone (age, sex, ...) add the same amount to every
+occupation's score, so they can't change the order. Only the fit terms, built from the importance ratings, do.
+
+Response (shortened):
+
+```json
+{"degree_job_zone": 4,
+ "occupations": [
+   {"code": "783000", "label": "Other teachers and instructors (e.g., private tutors, ...)", "job_zone": 3.667,
+    "tier": "within", "band": "strong", "score": 0.651,
+    "typical_job": {"typical_salary": 38000.0, "typical_hours": 35.0, "typical_weeks": 52.0,
+                    "share_health_insurance": 0.498, "share_pension": 0.507, "share_profit_sharing": 0.076,
+                    "share_paid_leave": 0.555},
+    "n_respondents": 661,
+    "values": [{"work_value": "Achievement", "related_ratings": ["challenge"], "level_vs_typical_job": -0.07}, "..."]}],
+ "current": {"code": "530860", "label": "Civil engineers, including architectural and sanitary", "band": "moderate", "...": "..."},
+ "not_scored": [{"code": "110590", "label": "Software developers – applications and systems software",
+                 "reason": "O*NET has no Work Values for this occupation, so its fit with your values can't be measured."}],
+ "notes": ["Matches are based on patterns in a national survey of college graduates (NSCG 2023), ...", "..."]}
+```
+
+- `occupations`: every scorable occupation, highest score first, except the current one (returned in `current`).
+- `tier` compares the occupation's Job Zone with the one the degree usually leads to (`degree_job_zone`: Bachelor's
+  → 4, any graduate degree → 5). Job Zones here are averages, so they can be fractional:
+  - `above`: `job_zone >= degree_job_zone + 0.5` (typically needs more education; never happens for graduate degrees)
+  - `below`: `job_zone < 3.5` (typically doesn't need a bachelor's)
+  - `within`: everything else
+- `band`: the top, middle or bottom third of this person's scores (`strong` / `moderate` / `weak`). Bands are set
+  across all scored occupations before splitting into tiers, so a band means the same in every tier. Show bands,
+  not `score`: the score only means something relative to the person's other occupations.
+- `values`: for each O*NET Work Value, the person's ratings it is paired with and `level_vs_typical_job`, how far the
+  occupation sits above (+) or below (-) the typical respondent's job, in standard deviations (0 = typical).
+- `not_scored`: the 3 occupations without O*NET Work Values. If the current occupation is one of them, `current`
+  is `null` and a note says why.
+
+Errors: 422 as for `/predict`, e.g. a missing or out-of-range rating, an unknown degree, an extra field, or an
+unknown `current_occupation_code`.
+
 ### `GET /insights`
 
 Nested cross-validation metrics from `results/nscg/nscg_lr_point_metrics.csv`, with 95% bootstrap intervals.
@@ -184,4 +240,5 @@ Models: `A0` (context only), `A1`, `A2`. Metrics: `ROC-AUC`, `PR-AUC`, `Balanced
 | `schema.py` | the form fields (single source of truth for `/schema` and validation) |
 | `contracts.py` | request and response models |
 | `inputs.py` | form answers to model inputs, and the fit explanation |
+| `recommend.py` | scores every occupation for one person and assigns tiers and bands (`/recommend`) |
 | `model_store.py` | loads the saved models and occupation table at startup |
