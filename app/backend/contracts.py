@@ -1,7 +1,19 @@
 """Request and response models for the API. Pydantic validates the bounds and returns a 422 with the field name."""
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from schema import BOOLEANS, CATEGORICAL
+
+
+def check_option(field_name, value):
+    """Raise unless value is one of the category strings the pipelines were trained on (None passes)."""
+    if value is None:
+        return value
+    allowed = [o["value"] for o in CATEGORICAL[field_name][2]]
+    if value not in allowed:
+        raise ValueError(f"must be one of: {allowed}")
+    return value
 
 
 class Importance(BaseModel):
@@ -52,12 +64,7 @@ class PredictRequest(BaseModel):
     @field_validator(*CATEGORICAL)
     @classmethod
     def _allowed_option(cls, value, info):
-        if value is None:
-            return value
-        allowed = [o["value"] for o in CATEGORICAL[info.field_name][2]]
-        if value not in allowed:
-            raise ValueError(f"must be one of: {allowed}")
-        return value
+        return check_option(info.field_name, value)
 
 
 assert all(name in PredictRequest.model_fields for name in [*CATEGORICAL, *BOOLEANS])
@@ -92,4 +99,68 @@ class PredictResponse(BaseModel):
     A1: ModelPrediction
     A2: ModelPrediction
     fit: FitDetail
+    notes: list[str]
+
+
+class RequiredImportance(BaseModel):
+    """Same nine ratings as Importance, but all required: they are the only answers that reorder the ranking."""
+    model_config = ConfigDict(extra="forbid")
+
+    advancement: int = Field(ge=1, le=4)
+    benefits: int = Field(ge=1, le=4)
+    challenge: int = Field(ge=1, le=4)
+    independence: int = Field(ge=1, le=4)
+    location: int = Field(ge=1, le=4)
+    responsibility: int = Field(ge=1, le=4)
+    salary: int = Field(ge=1, le=4)
+    security: int = Field(ge=1, le=4)
+    society: int = Field(ge=1, le=4)
+
+
+assert RequiredImportance.model_fields.keys() == Importance.model_fields.keys()
+
+
+class RecommendRequest(BaseModel):
+    """What the person values and their degree. Job details come from each occupation, not the person."""
+    model_config = ConfigDict(extra="forbid")
+
+    importance: RequiredImportance
+    highest_degree: str
+    current_occupation_code: str | None = None  # scored for comparison and left out of the lists
+
+    @field_validator("highest_degree")
+    @classmethod
+    def _allowed_degree(cls, value):
+        return check_option("highest_degree", value)
+
+
+class OccupationValue(BaseModel):
+    work_value: str  # O*NET Work Value, e.g. "Independence"
+    related_ratings: list[str]  # the person's importance ratings paired with it, e.g. ["independence", "responsibility"]
+    level_vs_typical_job: float  # standard deviations above (+) or below (-) the typical respondent's job; 0 = typical
+
+
+class RecommendedOccupation(BaseModel):
+    code: str
+    label: str
+    job_zone: float
+    tier: Literal["within", "above", "below"]  # vs. the person's degree: within reach, needs more education, or less
+    band: Literal["strong", "moderate", "weak"]  # top / middle / bottom third of this person's scores
+    score: float  # A2 probability; only meaningful relative to the person's other occupations
+    typical_job: dict[str, float | None]  # occupation medians from occupations.json, used instead of the person's job
+    n_respondents: int  # survey respondents behind typical_job
+    values: list[OccupationValue]
+
+
+class NotScored(BaseModel):
+    code: str
+    label: str
+    reason: str
+
+
+class RecommendResponse(BaseModel):
+    degree_job_zone: int
+    occupations: list[RecommendedOccupation]  # highest score first
+    current: RecommendedOccupation | None
+    not_scored: list[NotScored]
     notes: list[str]

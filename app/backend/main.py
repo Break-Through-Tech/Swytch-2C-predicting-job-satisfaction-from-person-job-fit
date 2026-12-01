@@ -10,9 +10,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from contracts import PredictRequest, PredictResponse
+from contracts import PredictRequest, PredictResponse, RecommendRequest, RecommendResponse
 from inputs import build_model_row, fit_details
 from model_store import ModelStore
+from recommend import recommend
 from schema import FIELDS
 
 DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"  # Vite dev server
@@ -65,14 +66,17 @@ def occupations():
              "has_work_values": o["has_work_values"]} for o in app.state.store.occupations]
 
 
+def unknown_occupation(field, code):
+    return HTTPException(422, detail=[{"field": field, "message": f"unknown occupation code '{code}'; "
+                                                                  "use a code from GET /occupations"}])
+
+
 @app.post("/predict", response_model=PredictResponse)
 def predict(req: PredictRequest):
     store = app.state.store
     occupation = store.occupation_by_code.get(req.occupation_code)
     if occupation is None:
-        raise HTTPException(422, detail=[{"field": "occupation_code",
-                                          "message": f"unknown occupation code '{req.occupation_code}'; "
-                                                     "use a code from GET /occupations"}])
+        raise unknown_occupation("occupation_code", req.occupation_code)
 
     result = {}
     for name, bundle in store.models.items():
@@ -89,6 +93,15 @@ def predict(req: PredictRequest):
     return {"occupation": {"code": occupation["code"], "label": occupation["label"],
                            "has_work_values": occupation["has_work_values"]},
             **result, "fit": fit, "notes": notes}
+
+
+@app.post("/recommend", response_model=RecommendResponse)
+def recommend_occupations(req: RecommendRequest):
+    store = app.state.store
+    code = req.current_occupation_code
+    if code is not None and code not in store.occupation_by_code:
+        raise unknown_occupation("current_occupation_code", code)
+    return recommend(req, store)
 
 
 @app.get("/insights")
