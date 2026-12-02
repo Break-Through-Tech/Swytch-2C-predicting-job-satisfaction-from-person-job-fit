@@ -1,5 +1,6 @@
 
 import { NavLink, Outlet } from "react-router-dom";
+import swytchLogo from "../assets/swytch-logo.png";
 import "./Layout.css";
 
 const navigation = [
@@ -13,7 +14,21 @@ export default function Layout() {
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <div className="brand">swytch</div>
+        <div className="brand">
+          <a
+            href="https://swytch.careers/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit the official swytch website (opens in a new tab)"
+            title="Visit swytch.careers"
+          >
+            <img
+              src={swytchLogo}
+              alt="swytch.careers"
+              className="brand-logo"
+            />
+          </a>
+        </div>
 
         <p className="nav-heading">YOUR JOURNEY</p>
 

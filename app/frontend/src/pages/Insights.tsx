@@ -36,7 +36,7 @@ const METRICS: MetricInfo[] = [
   {
     name: 'Brier score',
     description:
-    'The average size of the probability errors, with confident misses costing the most. 0 is perfect.',
+    'The average squared difference between predicted probabilities and actual outcomes. Lower is better, and 0 is perfect.',
      lowerIsBetter: true,
   },
   {
@@ -57,7 +57,7 @@ const METRICS: MetricInfo[] = [
   {
     name: 'Macro-F1',
     description:
-      'Average F1 across both satisfied and non-satisfied groups, giving each equal weight.',
+      'Average F1 across the very satisfied and not very satisfied groups, giving each equal weight.',
   },
 ];
 
@@ -138,10 +138,8 @@ export default function Insights() {
 
       <div className="insights-notice" role="note">
   <p className="insights-takeaway">
-    <strong>Key takeaway:</strong> Adding personal work-value ratings and
-    person–job fit (A2) consistently outperforms baseline background and job features alone
-    (A0 and A1) across ranking, accuracy, and calibration
-    metrics.
+    <strong>Key takeaway:</strong> Adding personal importance ratings and person-job fit (A2) improves
+    overall predictive performance compared with A0 and A1, although recall decreases.
   </p>
   <strong>How to read these metrics</strong>
   <ul>
@@ -163,8 +161,8 @@ export default function Insights() {
           (occupational Work Values and Job Zone).
         </li>
         <li>
-          <strong>A2 (Recommender):</strong> A1 plus personal importance
-          ratings across 9 work values and person-job fit terms. This is the
+          <strong>A2 (Recommender):</strong> A1 plus nine personal importance
+          ratings and person-job fit terms. This is the
           specification powering occupation recommendations.
         </li>
       </ul>
@@ -288,8 +286,8 @@ export default function Insights() {
   </li>
   <li>
     <strong>Occupational data coverage:</strong>{' '}
-    Occupations without O*NET Work Values cannot be scored for
-    person-job fit.
+    Occupations without available O*NET Work Values in our mapped dataset
+    cannot be scored for person-job fit.
   </li>
   <li>
     <strong>Read factors together:</strong>{' '}

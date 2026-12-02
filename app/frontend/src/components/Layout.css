@@ -16,11 +16,19 @@
 }
 
 .brand {
-  font-size: 30px;
-  font-weight: 750;
-  letter-spacing: 2px;
-  color: #102b4e;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   margin-bottom: 50px;
+  padding: 0 12px;
+}
+
+.brand-logo {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .nav-heading {
@@ -86,6 +94,10 @@
 
   .brand {
     margin-bottom: 20px;
+  }
+
+  .brand-logo {
+    width: 150px;
   }
 
   .sidebar-footer {

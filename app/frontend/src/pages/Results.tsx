@@ -324,8 +324,8 @@ export default function Results() {
 
           <p>
             {response.not_scored.map((occupation) => occupation.label).join('; ')}.{' '}
-            O*NET doesn't publish Work Values for these occupations, so their fit
-            with your values can't be measured.
+            Work Values data is unavailable for these occupations in our mapped
+            dataset, so their alignment with your values cannot be assessed.
           </p>
         </div>
       )}
