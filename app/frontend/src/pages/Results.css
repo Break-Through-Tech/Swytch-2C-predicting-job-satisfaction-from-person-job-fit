@@ -1,0 +1,342 @@
+/* ========================================
+   RESULTS PAGE (matches Assessment.css)
+   ======================================== */
+
+.results-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  color: #102b4e;
+}
+
+.results-header {
+  margin-bottom: 28px;
+}
+
+.results-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  color: #0878bd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.results-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 3.5vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.results-header p {
+  margin: 0;
+  color: #61738a;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.results-link {
+  color: #0878bd;
+  font-weight: 600;
+}
+
+.results-button {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 10px;
+  background: #0878bd;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.results-button:hover {
+  background: #0668a5;
+}
+
+/* HOW TO READ */
+
+.results-notice {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border: 1px solid #c8e2f4;
+  border-radius: 12px;
+  background: #f0f7fc;
+  color: #50627b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.results-notice strong {
+  color: #102b4e;
+}
+
+.results-notice ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+/* TOP VALUES */
+
+.results-card {
+  margin-bottom: 32px;
+  padding: 24px;
+  border: 1px solid #dce6f0;
+  border-radius: 16px;
+  background: white;
+}
+
+.results-card h2,
+.results-current h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.results-card-intro {
+  margin: 0 0 16px;
+  color: #61738a;
+  font-size: 13px;
+}
+
+.top-values {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.top-values li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.top-values span {
+  color: #61738a;
+}
+
+/* CURRENT JOB */
+
+.results-current {
+  margin-bottom: 32px;
+}
+
+.results-current .match-card {
+  max-width: 540px;
+}
+
+/* BANDS */
+
+.results-band {
+  margin-bottom: 32px;
+}
+
+.results-band-heading h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.results-band-heading p {
+  margin: 0 0 16px;
+  color: #61738a;
+  font-size: 13px;
+}
+
+.tier-count {
+  color: #71849e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.band-chip {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.band-strong {
+  background: #e6f4ec;
+  color: #26734d;
+}
+
+.band-moderate {
+  background: #e7f3fc;
+  color: #0668a5;
+}
+
+.band-weak {
+  background: #eef1f5;
+  color: #50627b;
+}
+
+/* OCCUPATION CARDS */
+
+.match-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dce6f0;
+  border-radius: 14px;
+  background: white;
+}
+
+.match-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.match-card h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.match-meta {
+  margin: 0;
+  color: #61738a;
+  font-size: 13px;
+}
+
+/* VALUE BARS: 5 segments, 3 = typical job */
+
+.value-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.value-bar-name {
+  color: #50627b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.value-bar {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.value-bar span {
+  width: 18px;
+  height: 7px;
+  border-radius: 2px;
+  background: #dce6f0;
+}
+
+.value-bar-above span.filled {
+  background: #2f8a5c;
+}
+
+.value-bar-about span.filled {
+  background: #6f8fb0;
+}
+
+.value-bar-below span.filled {
+  background: #c98a2b;
+}
+
+.match-note {
+  margin: 0;
+  color: #8a5a14;
+  font-size: 12px;
+}
+
+/* COLLAPSED TIERS */
+
+.results-tier {
+  margin-bottom: 16px;
+  border: 1px solid #dce6f0;
+  border-radius: 14px;
+  background: #f5f8fc;
+}
+
+.results-tier summary {
+  padding: 18px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.results-tier summary:focus-visible {
+  outline: 2px solid #0878bd;
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.results-tier[open] summary {
+  border-bottom: 1px solid #dce6f0;
+}
+
+.tier-description {
+  margin: 16px 20px;
+  color: #61738a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.results-tier .carousel {
+  padding: 0 20px 20px;
+}
+
+/* NOT SCORED */
+
+.results-not-scored {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-left: 3px solid #b7d7ed;
+  border-radius: 0 8px 8px 0;
+  background: #f5f8fc;
+}
+
+.results-not-scored strong {
+  color: #50627b;
+  font-size: 12px;
+}
+
+.results-not-scored p {
+  margin: 8px 0 0;
+  color: #61738a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .results-header h1 {
+    letter-spacing: -0.5px;
+  }
+
+  .results-tier .carousel {
+    padding: 0 12px 12px;
+  }
+
+  .match-card-header {
+    flex-direction: column;
+  }
+}
