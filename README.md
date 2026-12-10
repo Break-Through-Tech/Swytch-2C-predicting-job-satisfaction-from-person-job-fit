@@ -230,7 +230,9 @@ This project is licensed under the [MIT License](https://opensource.org/licenses
 * **General Social Survey (GSS):** NORC at the University of Chicago — nationally representative U.S. adult survey (`GSS2024r3`, `occ10` occupation codes, and job satisfaction items; [gss.norc.org](https://gss.norc.org/get-the-data.html)).
 * **American Job Quality Study (AJQ):** Jobs for the Future (JFF), Gallup, Families & Workers Fund, and W.E. Upjohn Institute — survey data on workplace experience, job quality, and satisfaction across occupations ([jff.org](https://www.jff.org/idea/the-american-job-quality-study/)).
 * **Additional Frameworks Explored:**
-* **Federal Employee Viewpoint Survey (FEVS):** U.S. Office of Personnel Management ([opm.gov/fevs](https://www.opm.gov/fevs/)).
+    * **Federal Employee Viewpoint Survey (FEVS):** U.S. Office of Personnel Management ([opm.gov/fevs](https://www.opm.gov/fevs/)). Evaluated for an O*NET merge and ruled out because the 2024 file has no occupation identifier (see `docs/fevs_onet_feasibility.md`).
+    * **European Social Survey (ESS) and ESCO:** European Social Survey ([europeansocialsurvey.org](https://www.europeansocialsurvey.org/)) and the European Commission's skills/occupations classification ([esco.ec.europa.eu](https://esco.ec.europa.eu/)). Considered during merge-feasibility scoring but not analyzed or used.
+    * **International Social Survey Programme (ISSP):** Work-orientation module, the source of the GSS job-value items (`jobinc`, `jobsec`, `jobpromo`, `jobmeans`) that are absent from the GSS 2024 file ([issp.org](https://issp.org/)).
 
 ---
 
