@@ -6,15 +6,41 @@ This repository contains the machine learning pipeline, exploratory analysis, ev
 
 ### 👥 **Team Members**
 
-| Name             | GitHub Handle | Contribution                                                             |
+| Name             | GitHub Handle | Contribution |
 |------------------|---------------|----------------------------------|
 | Jenna Hunte             | @jehunte      | Break Through Tech Coach  |
-| Oluwafunmilayo Oshebeyo | @Dee-24r      | Team Member               |
-| Aaron Ashby             | @aaronashby   | Team Member               |
-| Coco Gao                | @Koicoco      | Team Member               |
-| Nadia Alexander         | @nalexa3      | Team Member               |
-| Bianca Udeogu           | @biancaudeogu | Team Member               |
-| Roselyn Ojo             | @R0sie-cyber  | Team Member               |   
+| Oluwafunmilayo Oshebeyo | @Dee-24r      | Conducted initial EDA on datasets, trained Decision Tree and HistGradientBoosting models, Hyperparameter Tuning, and summarized key findings for the project README. |
+| Aaron Ashby             | @aaronashby   | Conducted NSCG research, merged GSS and NSCG surveys with O*NET, conducted EDA and trained logistic regression and HistGradientBoosting models on NSCG + O*NET, and developed FastAPI-based backend |
+| Coco Gao                | @Koicoco      | O*NET–GSS crosswalk, fit scoring research, baseline evaluation, and Random Forest modeling |
+| Nadia Alexander         | @nalexa3      | Dataset research (FEVS), EDA on FEVS, dataset integration feasibility analysis, UI/UX design and prototyping in Figma, frontend development (React/TypeScript), assessment form development, application testing, and final presentation redesign. |
+| Bianca Udeogu           | @biancaudeogu | Cleaned GSS/O*NET data, Trained Logistic Regression and KNN Models on GSS/O*NET, and model evaluation. |
+| Roselyn Ojo             | @R0sie-cyber  | Dataset research (FEVS), EDA on FEVS, dataset integration feasibility analysis, UI/UX design and prototyping in Figma, frontend development (React/TypeScript), assessment form development, application testing, and final presentation redesign. |
+
+
+
+Coco:
+
+O*NET–GSS crosswalk, fit scoring research, baseline evaluation, and Random Forest modeling
+
+Aaron: 
+
+Conducted NSCG research, merged GSS and NSCG surveys with O*NET, conducted EDA and trained logistic regression and HistGradientBoosting models on NSCG + O*NET, and developed FastAPI-based backend
+
+Bianca: 
+
+Cleaned GSS/O*NET data, Trained Logistic Regression and KNN Models on GSS/O*NET, and model evaluation
+
+Nadia:
+
+EDA on AJQ dataset, created logistic regression/NN models for AJQ, model hyperparameter tuning, model evaluation, cleaning data. 
+
+Roselyn:
+
+Dataset research (FEVS), EDA on FEVS, dataset integration feasibility analysis, UI/UX design and prototyping in Figma, frontend development (React/TypeScript), assessment form development, application testing, and final presentation redesign.
+
+Funmi:
+
+Conducted initial EDA on datasets, trained Decision Tree and HistGradientBoosting models, Hyperparameter Tuning, and summarized key findings for the project README.
 
 ---
 
