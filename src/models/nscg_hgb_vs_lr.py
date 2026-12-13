@@ -1,7 +1,7 @@
 """
 Paired HistGradientBoosting vs logistic regression comparison on NSCG 2023 + O*NET (very_satisfied = 1).
 
-Companion to notebooks/models/HistGradientBoosting_NSCG.ipynb. Both models are scored on exactly the same:
+Companion to notebooks/nscg/HistGradientBoosting_NSCG.ipynb. Both models are scored on exactly the same:
   * stratified 80/20 split (random_state 42) and test rows
   * 5 inner CV folds (tuning for LR, out-of-fold predictions for the F1 threshold)
   * 1,000 stratified bootstrap resamples of the test people
