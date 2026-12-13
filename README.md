@@ -73,7 +73,7 @@ python src/gss/merge_gss_onet.py             # -> data/processed/gss2024_onet_me
 1. `build_gss_onet_crosswalk.py` maps each Census 2010 occupation code to O*NET Work Values and Job Zone (one row per code).
 2. `merge_gss_onet.py` left-joins GSS 2024 respondents to that crosswalk on `occ10` and prints match rates.
 
-The O*NET inputs (`data/interim/formatted_work_values.csv` and `formatted_job_zones.csv`) are already committed; rerun `notebooks/onet/` only if the source files in `data/raw/onet/` change. See `docs/merge_notes.md` for match rates, flags, and limitations.
+The O*NET inputs (`data/interim/formatted_work_values.csv` and `formatted_job_zones.csv`) are already committed; rerun `notebooks/onet/` only if the source files in `data/raw/onet/` change. See `docs/gss/merge_notes.md` for match rates, flags, and limitations.
 
 ### 5. Run Notebooks & the App
 
@@ -244,7 +244,7 @@ This project is licensed under the [MIT License](https://opensource.org/licenses
 * **General Social Survey (GSS):** NORC at the University of Chicago — nationally representative U.S. adult survey (`GSS2024r3`, `occ10` occupation codes, and job satisfaction items; [gss.norc.org](https://gss.norc.org/get-the-data.html)).
 * **American Job Quality Study (AJQ):** Jobs for the Future (JFF), Gallup, Families & Workers Fund, and W.E. Upjohn Institute — survey data on workplace experience, job quality, and satisfaction across occupations ([jff.org](https://www.jff.org/idea/the-american-job-quality-study/)).
 * **Additional Frameworks Explored:**
-    * **Federal Employee Viewpoint Survey (FEVS):** U.S. Office of Personnel Management ([opm.gov/fevs](https://www.opm.gov/fevs/)). Evaluated for an O*NET merge and ruled out because the 2024 file has no occupation identifier (see `docs/fevs_onet_feasibility.md`).
+    * **Federal Employee Viewpoint Survey (FEVS):** U.S. Office of Personnel Management ([opm.gov/fevs](https://www.opm.gov/fevs/)). Evaluated for an O*NET merge and ruled out because the 2024 file has no occupation identifier (see `docs/fevs/onet_feasibility.md`).
     * **European Social Survey (ESS) and ESCO:** European Social Survey ([europeansocialsurvey.org](https://www.europeansocialsurvey.org/)) and the European Commission's skills/occupations classification ([esco.ec.europa.eu](https://esco.ec.europa.eu/)). Considered during merge-feasibility scoring but not analyzed or used.
     * **International Social Survey Programme (ISSP):** Work-orientation module, the source of the GSS job-value items (`jobinc`, `jobsec`, `jobpromo`, `jobmeans`) that are absent from the GSS 2024 file ([issp.org](https://issp.org/)).
 
