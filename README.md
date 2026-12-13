@@ -124,7 +124,7 @@ The frontend expects the backend at `http://127.0.0.1:8000` (override with `VITE
 ├── docs/                   project docs, data dictionary, cleaning and merge notes
 │   └── project/            challenge overview and getting-started guide
 ├── notebooks/              exploration and modeling (gss/, onet/, nscg/, ajq/, models/)
-├── results/                model outputs (rf/, ajq/)
+├── results/                model outputs and EDA figures (rf/, ajq/, eda/)
 ├── src/                    reusable, runnable code (gss/, nscg/, fevs/, models/)
 ├── .gitignore
 ├── README.md
@@ -160,6 +160,20 @@ We linked individual survey data with **O*NET** occupational profiles to compare
 * **Work & Values Outweigh Occupation Alone:** Pay, work arrangement/context, career stage, and personal value ratings carry more signal than occupation labels or O*NET traits alone.
 * **Sample & Scope Limits:** NSCG covers only college-educated workers, GSS has right-skewed income and smaller post-filter sample sizes, and coarse occupational groupings (like AJQ 2-digit SOC codes) lose role-level detail when joined to O*NET.
 * **Class Imbalance & Non-Causal Scope:** Satisfaction targets are imbalanced (~42–44% positive in primary setups), and survey relationships are correlational rather than causal.
+
+### Selected EDA Visuals (NSCG + O*NET)
+
+**No single feature tracks satisfaction strongly.** Spearman correlation (a rank-based correlation from −1 to 1) between each feature and "very satisfied" tops out at about 0.17. The satisfaction facet items (e.g., satisfaction with responsibility) reach 0.50, which is why we excluded `SAT*` columns from the predictors to avoid leakage.
+
+![Spearman correlation of each NSCG feature and satisfaction facet with "very satisfied"](results/eda/nscg_feature_correlations.png)
+
+**Personal values matter more than what an occupation offers.** Respondents who rate a factor as very important are more often very satisfied than those who rate it less important, and the gap is widest for Independence, Responsibility, Challenge, and Contribution to society. Moving from a low-offer to a high-offer occupation (on the matching O*NET Work Value) shifts satisfaction by a smaller amount.
+
+![Weighted share very satisfied by personal importance rating and matching O*NET Work Value](results/eda/nscg_fit_preview.png)
+
+**What people value barely relates to what their occupation offers.** Correlations between personal importance ratings and O*NET Work Values are near zero (the largest is 0.21, Contribution to society vs. Relationships). This is consistent with the modeling results: adding O*NET traits alone (`A1`) lifted ROC-AUC by only +0.003, while adding personal ratings and fit features (`A2`) lifted it by +0.043.
+
+![Spearman correlation between personal importance ratings and O*NET Work Values](results/eda/nscg_values_vs_onet.png)
 
 ---
 
